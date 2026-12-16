@@ -2725,11 +2725,11 @@
           daysHtml += '<div></div>';
         }
 
-        const housePricing = getHousePricing(bookingState.house);
         for (let day = 1; day <= daysInMonth; day++) {
           const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const currentDayOfWeek = new Date(year, month, day).getDay();
+          const isWeekend = (currentDayOfWeek === 5 || currentDayOfWeek === 6); // Пт, Сб
           const dp = getDayPricing(bookingState.house, dateStr);
-          const isElevated = dp.finalRate > housePricing.baseNightRate;
 
           const isSelected = dateStr === checkin || (checkout && dateStr >= checkin && dateStr <= checkout);
           const isPast = dateStr < today;
@@ -2738,9 +2738,9 @@
           const disabled = isPast || (isBusy && !mayCheckOut);
           const dayLabel = isPast ? 'Прошло' : isBusy ? (mayCheckOut ? 'Выезд' : 'Занято') : formatShortCalendarPrice(dp.finalRate, dp.discount);
 
-          let btnBg = dp.discount > 0
-            ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-950'
-            : (isElevated ? 'bg-amber-50 hover:bg-amber-100 text-stone-800' : 'bg-emerald-50 hover:bg-emerald-100 text-stone-800');
+          let btnBg = isWeekend
+            ? 'bg-amber-50 hover:bg-amber-100 text-stone-800'
+            : 'bg-emerald-50 hover:bg-emerald-100 text-stone-800';
           if (isSelected) {
             btnBg = 'bg-forest text-white font-bold shadow-md';
           } else if (isPast) {
