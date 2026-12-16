@@ -910,13 +910,70 @@
 
     <!-- КОНТЕЙНЕР 1: РЕАЛЬНЫЙ 3D-ПЛАН ИЗ ПРИЛОЖЕНИЯ С ИНТЕРАКТИВНЫМИ ТОЧКАМИ -->
     <div id="territory-schema-view" class="w-full rounded-3xl bg-white border border-stone-200/90 p-4 sm:p-6 shadow-md theme-surface card-themed">
-      <div class="relative w-full rounded-2xl overflow-hidden bg-stone-900 border border-stone-300">
-        <!-- Реальный 3D-рендер участка -->
-        <img src="images/plan-3d-aerial.png" alt="3D-план участка 21 сотка КП Лобаново" class="w-full h-auto block select-none" />
+      <div class="relative">
+        <div class="relative w-full rounded-2xl overflow-hidden bg-stone-900 border border-stone-300">
+          <!-- Реальный 3D-рендер участка -->
+          <img src="images/plan-3d-aerial.png" alt="3D-план участка 21 сотка КП Лобаново" class="w-full h-auto block select-none" />
 
-        <!-- Интерактивная плашка подсказки сверху -->
+          <!-- Интерактивные точки (маркеры) поверх реального 3D-плана -->
+          <!-- Дом 1 -->
+          <button type="button" onclick="updatePlanTooltip('Дом 134 (100 м²)', 'Отдельно стоящий каркасный дом 2025 г. со своей лужайкой, 3-метровой террасой и видом на рощу.')"
+            class="absolute top-[48%] left-[54%] w-6 h-6 -ml-3 -mt-3 text-[10px] sm:w-8 sm:h-8 sm:-ml-4 sm:-mt-4 sm:text-xs rounded-full bg-forest text-white border-2 border-white shadow-lg flex items-center justify-center font-bold hover:scale-125 transition cursor-pointer">
+            134
+          </button>
+
+          <!-- Дом 2 -->
+          <button type="button" onclick="updatePlanTooltip('Дом 135 (100 м²)', 'Второй автономный дом со своей лужайкой, террасой 3 метра и костровой чашей.')"
+            class="absolute top-[28%] left-[71%] w-6 h-6 -ml-3 -mt-3 text-[10px] sm:w-8 sm:h-8 sm:-ml-4 sm:-mt-4 sm:text-xs rounded-full bg-clay text-white border-2 border-white shadow-lg flex items-center justify-center font-bold hover:scale-125 transition cursor-pointer">
+            135
+          </button>
+
+          <!-- Костровая чаша -->
+          <button type="button" onclick="updatePlanTooltip('Костровые чаши', 'Металлические чаши с дровами для живого огня на деревянных настилах у каждого дома.')"
+            class="absolute top-[68%] left-[62%] w-6 h-6 -ml-3 -mt-3 text-[10px] sm:w-7 sm:h-7 sm:-ml-3.5 sm:-mt-3.5 sm:text-xs rounded-full bg-amber-500 text-white border-2 border-white shadow-lg flex items-center justify-center font-bold hover:scale-125 transition cursor-pointer flame-pulse">
+            🔥
+          </button>
+
+          <!-- Парковка -->
+          <button type="button" onclick="updatePlanTooltip('Парковка 1 + 2 места', '1 парковочное место за механическими воротами на территории + 2 свободных места перед въездом.')"
+            class="absolute top-[72%] left-[74%] w-6 h-6 -ml-3 -mt-3 text-[10px] sm:w-7 sm:h-7 sm:-ml-3.5 sm:-mt-3.5 sm:text-xs rounded-full bg-slate-700 text-white border-2 border-white shadow-lg flex items-center justify-center font-bold hover:scale-125 transition cursor-pointer">
+            P
+          </button>
+
+          <!-- Плетеный забор -->
+          <button type="button" onclick="updatePlanTooltip('Плетёный заборчик', 'Эстетичный деревянный плетёный забор разделяет зоны отдыха обоих домов, обеспечивая приватность.')"
+            class="absolute top-[42%] left-[68%] w-6 h-6 -ml-3 -mt-3 text-[10px] sm:w-7 sm:h-7 sm:-ml-3.5 sm:-mt-3.5 sm:text-xs rounded-full bg-amber-800 text-white border-2 border-white shadow-lg flex items-center justify-center font-bold hover:scale-125 transition cursor-pointer">
+            ☵
+          </button>
+        </div>
+
+        <!-- Быстрые кнопки для мобильных экранов -->
+        <div class="mt-3 flex flex-wrap gap-1.5 md:hidden">
+          <button type="button" onclick="updatePlanTooltip('Дом 134 (100 м²)', 'Отдельно стоящий каркасный дом 2025 г. со своей лужайкой, 3-метровой террасой и видом на рощу.')"
+            class="px-3 py-1.5 rounded-full bg-forest text-white text-xs font-bold shadow-sm cursor-pointer">
+            Дом 134
+          </button>
+          <button type="button" onclick="updatePlanTooltip('Дом 135 (100 м²)', 'Второй автономный дом со своей лужайкой, террасой 3 метра и костровой чашей.')"
+            class="px-3 py-1.5 rounded-full bg-clay text-white text-xs font-bold shadow-sm cursor-pointer">
+            Дом 135
+          </button>
+          <button type="button" onclick="updatePlanTooltip('Костровые чаши', 'Металлические чаши с дровами для живого огня на деревянных настилах у каждого дома.')"
+            class="px-3 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+            🔥 Костровая
+          </button>
+          <button type="button" onclick="updatePlanTooltip('Парковка 1 + 2 места', '1 парковочное место за механическими воротами на территории + 2 свободных места перед въездом.')"
+            class="px-3 py-1.5 rounded-full bg-slate-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+            P Парковка
+          </button>
+          <button type="button" onclick="updatePlanTooltip('Плетёный заборчик', 'Эстетичный деревянный плетёный забор разделяет зоны отдыха обоих домов, обеспечивая приватность.')"
+            class="px-3 py-1.5 rounded-full bg-amber-800 text-white text-xs font-bold shadow-sm cursor-pointer">
+            Забор
+          </button>
+        </div>
+
+        <!-- Интерактивная плашка подсказки: под схемой на телефоне, поверх слева на ПК -->
         <div id="plan-inline-tooltip"
-          class="absolute top-4 left-4 right-4 sm:right-auto max-w-md p-4 rounded-2xl bg-forest/95 text-white backdrop-blur-md shadow-xl border border-white/20">
+          class="mt-3 md:mt-0 md:absolute md:top-4 md:left-4 md:max-w-md md:z-20 p-4 rounded-2xl bg-forest/95 text-white backdrop-blur-md shadow-xl border border-white/20">
           <div class="flex items-center gap-2 mb-1">
             <span id="tooltip-badge" class="px-2.5 py-0.5 rounded-full bg-clay text-[10px] font-bold uppercase tracking-wider">
               Дом 134 (100 м²)
@@ -927,42 +984,11 @@
             Отдельно стоящий дом с собственной лужайкой, 3-метровой верандой и костровой чашей в березах.
           </p>
         </div>
-
-        <!-- Интерактивные точки (маркеры) поверх реального 3D-плана -->
-        <!-- Дом 1 -->
-        <button type="button" onclick="updatePlanTooltip('Дом 134 (100 м²)', 'Отдельно стоящий каркасный дом 2025 г. со своей лужайкой, 3-метровой террасой и видом на рощу.')"
-          class="absolute top-[48%] left-[54%] w-8 h-8 -ml-4 -mt-4 rounded-full bg-forest text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
-          134
-        </button>
-
-        <!-- Дом 2 -->
-        <button type="button" onclick="updatePlanTooltip('Дом 135 (100 м²)', 'Второй автономный дом со своей лужайкой, террасой 3 метра и костровой чашей.')"
-          class="absolute top-[28%] left-[71%] w-8 h-8 -ml-4 -mt-4 rounded-full bg-clay text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
-          135
-        </button>
-
-        <!-- Костровая чаша -->
-        <button type="button" onclick="updatePlanTooltip('Костровые чаши', 'Металлические чаши с дровами для живого огня на деревянных настилах у каждого дома.')"
-          class="absolute top-[68%] left-[62%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-amber-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer flame-pulse">
-          🔥
-        </button>
-
-        <!-- Парковка -->
-        <button type="button" onclick="updatePlanTooltip('Парковка 1 + 2 места', '1 парковочное место за механическими воротами на территории + 2 свободных места перед въездом.')"
-          class="absolute top-[72%] left-[74%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-slate-700 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
-          P
-        </button>
-
-        <!-- Плетеный забор -->
-        <button type="button" onclick="updatePlanTooltip('Плетёный заборчик', 'Эстетичный деревянный плетёный забор разделяет зоны отдыха обоих домов, обеспечивая приватность.')"
-          class="absolute top-[42%] left-[68%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-amber-800 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
-          ☵
-        </button>
       </div>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
         <span>Территория 21 сотка • Охраняемый КП «Лобаново» с пропускной системой</span>
-        <span>Нажимайте на цифры 1, 2, 🔥, P на плане</span>
+        <span>Нажимайте на маркеры 134, 135, 🔥, P на плане</span>
       </div>
     </div>
   </section>
