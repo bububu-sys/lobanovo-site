@@ -2412,13 +2412,66 @@
 
     const bookingHouseNumbers = { house1: '134', house2: '135' };
     const bookingAvailability = {
-      house1: { status: 'loading', busy: [] },
-      house2: { status: 'loading', busy: [] }
+      house1: { status: 'loading', busy: [], pricing: null },
+      house2: { status: 'loading', busy: [], pricing: null }
     };
     const bookingDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow' });
     const bookingDatePattern = /^\d{4}-\d{2}-\d{2}$/;
     const bookingDateHint = 'Выберите дату заезда, затем дату выезда';
     let refreshingAvailability = false;
+
+    function getHousePricing(houseKey) {
+      const p = bookingAvailability[houseKey]?.pricing;
+      return {
+        baseNightRate: typeof p?.baseNightRate === 'number' ? p.baseNightRate : 7000,
+        weekendNightRate: typeof p?.weekendNightRate === 'number' ? p.weekendNightRate : 11000,
+        weekdayRates: Array.isArray(p?.weekdayRates) ? p.weekdayRates : [],
+        baseGuests: typeof p?.baseGuests === 'number' && p.baseGuests >= 1 ? p.baseGuests : 2,
+        maxGuests: typeof p?.maxGuests === 'number' && p.maxGuests >= 1 ? p.maxGuests : 6,
+        extraGuestRate: typeof p?.extraGuestRate === 'number' ? p.extraGuestRate : 1000,
+        petFee: typeof p?.petFee === 'number' ? p.petFee : 2000,
+        cleaningFee: typeof p?.cleaningFee === 'number' ? p.cleaningFee : 0,
+        minNights: typeof p?.minNights === 'number' && p.minNights >= 1 ? p.minNights : 1,
+        longStayDiscounts: Array.isArray(p?.longStayDiscounts) ? p.longStayDiscounts : [],
+        overrides: p?.overrides && typeof p.overrides === 'object' ? p.overrides : {}
+      };
+    }
+
+    function getDayPricing(houseKey, dateStr) {
+      const p = getHousePricing(houseKey);
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const jsDow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      const monIdx = (jsDow + 6) % 7;
+      const wdRate = p.weekdayRates[monIdx];
+      const fallbackRate = typeof wdRate === 'number'
+        ? wdRate
+        : ((jsDow === 5 || jsDow === 6) ? (p.weekendNightRate ?? p.baseNightRate) : p.baseNightRate);
+      const ov = p.overrides[dateStr];
+      if (ov && typeof ov === 'object') {
+        const baseRate = typeof ov.rate === 'number' ? ov.rate : fallbackRate;
+        const discount = typeof ov.discount === 'number' ? Math.max(0, Math.min(90, ov.discount)) : 0;
+        const finalRate = typeof ov.finalRate === 'number'
+          ? ov.finalRate
+          : Math.trunc((baseRate * (100 - discount)) / 100);
+        const minNights = typeof ov.minNights === 'number' && ov.minNights >= 1 ? ov.minNights : p.minNights;
+        const extraGuestRate = typeof ov.extraGuestRate === 'number' ? ov.extraGuestRate : p.extraGuestRate;
+        return { baseRate, discount, finalRate, minNights, extraGuestRate };
+      }
+      return {
+        baseRate: fallbackRate,
+        discount: 0,
+        finalRate: fallbackRate,
+        minNights: p.minNights,
+        extraGuestRate: p.extraGuestRate
+      };
+    }
+
+    function formatShortCalendarPrice(rate, discount) {
+      const base = rate % 1000 === 0
+        ? `${rate / 1000}k`
+        : (rate % 100 === 0 ? `${(rate / 1000).toFixed(1)}k` : rate.toLocaleString('ru-RU'));
+      return discount > 0 ? `${base} -${discount}%` : base;
+    }
 
     function bookingDateError(checkin, checkout) {
       if (!checkin || !bookingDatePattern.test(checkin) || checkin < bookingDateFormat.format(new Date())) {
@@ -2426,6 +2479,13 @@
       }
       if (checkout && (!bookingDatePattern.test(checkout) || checkout <= checkin)) {
         return 'Дата выезда должна быть позже даты заезда.';
+      }
+      if (checkout) {
+        const nights = Math.round((new Date(checkout) - new Date(checkin)) / 86_400_000);
+        const minNights = getDayPricing(bookingState.house, checkin).minNights || 1;
+        if (nights < minNights) {
+          return `Минимальный срок заезда на эту дату — ${minNights} ${minNights === 1 ? 'ночь' : (minNights < 5 ? 'ночи' : 'ночей')}.`;
+        }
       }
       const busy = bookingAvailability[bookingState.house].busy;
       if (busy.some(([start, end]) => checkout ? start < checkout && checkin < end : start <= checkin && checkin < end)) {
@@ -2438,7 +2498,7 @@
       const { status, busy } = bookingAvailability[bookingState.house];
       const messages = {
         loading: 'Проверяем календарь…',
-        ok: 'Занятые ночи отмечены по актуальному календарю.',
+        ok: 'Занятые ночи и цены отмечены по актуальному календарю.',
         unavailable: busy.length
           ? 'Показаны последние полученные данные. Уточните доступность на Авито.'
           : 'Уточните доступность дат в объявлении на Авито.'
@@ -2455,7 +2515,7 @@
         ? [githubFeedUrl]
         : [`/api/availability/${house}`, githubFeedUrl];
 
-      if (!/^https?:$/.test(location.protocol)) return { status: 'unavailable', busy: [] };
+      if (!/^https?:$/.test(location.protocol)) return { status: 'unavailable', busy: [], pricing: null };
 
       for (const endpoint of endpoints) {
         try {
@@ -2464,13 +2524,13 @@
           if (data?.status === 'ok' && Array.isArray(data.busy) && data.busy.every(range =>
             Array.isArray(range) && range.length === 2 && range.every(date =>
               typeof date === 'string' && bookingDatePattern.test(date)) && range[0] < range[1])) {
-            return { status: 'ok', busy: data.busy };
+            return { status: 'ok', busy: data.busy, pricing: data.pricing || null };
           }
         } catch {
           // Try next endpoint or keep the last successful calendar during a temporary outage.
         }
       }
-      return { status: 'unavailable', busy: previous.busy };
+      return { status: 'unavailable', busy: previous.busy, pricing: previous.pricing || null };
     }
 
     async function refreshBookingAvailability() {
@@ -2483,14 +2543,20 @@
         houses.forEach((house, index) => { bookingAvailability[house] = next[index]; });
         updateCalendarStatus();
 
+        const p = getHousePricing(bookingState.house);
+        const badge = document.getElementById('guests-total-badge');
+        if (badge) badge.textContent = `Всего: ${bookingState.adults + bookingState.children} чел. из ${p.maxGuests}`;
+
         const current = bookingAvailability[bookingState.house];
         const { checkin, checkout } = bookingState;
         const error = checkin && bookingDateError(checkin, checkout);
         if (error) {
           const remainingCheckin = bookingDateError(checkin, null) ? null : checkin;
           updateBookingDates(remainingCheckin, null, error);
-        } else if (JSON.stringify(current.busy) !== JSON.stringify(previous.busy)) {
+        } else if (JSON.stringify(current.busy) !== JSON.stringify(previous.busy)
+          || JSON.stringify(current.pricing) !== JSON.stringify(previous.pricing)) {
           renderCalendars();
+          recalculateBooking();
         }
       } finally {
         refreshingAvailability = false;
@@ -2538,9 +2604,10 @@
     }
 
     function changeGuests(type, delta) {
+      const p = getHousePricing(bookingState.house);
       const total = bookingState.adults + bookingState.children;
-      if (delta > 0 && total >= 6) {
-        alert('Максимальная вместимость дома — 6 человек.');
+      if (delta > 0 && total >= p.maxGuests) {
+        alert(`Максимальная вместимость дома — ${p.maxGuests} человек.`);
         return;
       }
       if (type === 'adults') {
@@ -2554,7 +2621,7 @@
         bookingState.children = next;
         document.getElementById('children-count').textContent = next;
       }
-      document.getElementById('guests-total-badge').textContent = `Всего: ${bookingState.adults + bookingState.children} чел. из 6`;
+      document.getElementById('guests-total-badge').textContent = `Всего: ${bookingState.adults + bookingState.children} чел. из ${p.maxGuests}`;
       recalculateBooking();
     }
 
@@ -2658,19 +2725,22 @@
           daysHtml += '<div></div>';
         }
 
+        const housePricing = getHousePricing(bookingState.house);
         for (let day = 1; day <= daysInMonth; day++) {
           const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const currentDayOfWeek = new Date(year, month, day).getDay();
-          const isWeekend = (currentDayOfWeek === 5 || currentDayOfWeek === 6); // Пт, Сб
+          const dp = getDayPricing(bookingState.house, dateStr);
+          const isElevated = dp.finalRate > housePricing.baseNightRate;
 
           const isSelected = dateStr === checkin || (checkout && dateStr >= checkin && dateStr <= checkout);
           const isPast = dateStr < today;
           const isBusy = busy.some(([start, end]) => dateStr >= start && dateStr < end);
           const mayCheckOut = isBusy && checkin && !checkout && dateStr > checkin && !bookingDateError(checkin, dateStr);
           const disabled = isPast || (isBusy && !mayCheckOut);
-          const dayLabel = isPast ? 'Прошло' : isBusy ? (mayCheckOut ? 'Выезд' : 'Занято') : isWeekend ? '11k' : '7k';
+          const dayLabel = isPast ? 'Прошло' : isBusy ? (mayCheckOut ? 'Выезд' : 'Занято') : formatShortCalendarPrice(dp.finalRate, dp.discount);
 
-          let btnBg = isWeekend ? 'bg-amber-50 hover:bg-amber-100 text-stone-800' : 'bg-emerald-50 hover:bg-emerald-100 text-stone-800';
+          let btnBg = dp.discount > 0
+            ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-950'
+            : (isElevated ? 'bg-amber-50 hover:bg-amber-100 text-stone-800' : 'bg-emerald-50 hover:bg-emerald-100 text-stone-800');
           if (isSelected) {
             btnBg = 'bg-forest text-white font-bold shadow-md';
           } else if (isPast) {
@@ -2743,18 +2813,37 @@
       const nights = (d2 - d1) / (1000 * 60 * 60 * 24);
       nightsBadge.textContent = `${nights} ${nights === 1 ? 'ночь' : (nights < 5 ? 'ночи' : 'ночей')}`;
 
-      // Считаем стоимость по дням недели
-      let baseCost = 0;
+      // Считаем стоимость по дням с учётом тарифов, переопределений, доп. гостей и скидок за длительность
+      const housePricing = getHousePricing(bookingState.house);
+      const nightInfos = [];
       let cur = new Date(d1);
       for (let i = 0; i < nights; i++) {
-        const dayOfWeek = cur.getUTCDay();
-        baseCost += (dayOfWeek === 5 || dayOfWeek === 6) ? 11000 : 7000;
+        const y = cur.getUTCFullYear();
+        const m = String(cur.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(cur.getUTCDate()).padStart(2, '0');
+        nightInfos.push(getDayPricing(bookingState.house, `${y}-${m}-${dd}`));
         cur.setUTCDate(cur.getUTCDate() + 1);
       }
 
-      // Доп. взрослые (свыше 2 человек)
-      const extraAdults = Math.max(0, bookingState.adults - 2);
-      const extraGuestsCost = extraAdults * 1000 * nights;
+      let longStayPct = 0;
+      for (const pair of housePricing.longStayDiscounts) {
+        const minN = Array.isArray(pair) ? Number(pair[0]) : 0;
+        const pct = Array.isArray(pair) ? Number(pair[1]) : 0;
+        if (minN >= 2 && nights >= minN && pct > longStayPct) {
+          longStayPct = Math.min(90, pct);
+        }
+      }
+
+      let baseCost = housePricing.cleaningFee > 0 ? housePricing.cleaningFee : 0;
+      let extraGuestsCost = 0;
+      const extraAdults = Math.max(0, bookingState.adults - housePricing.baseGuests);
+      for (const ni of nightInfos) {
+        const nightRate = ni.discount > 0
+          ? ni.finalRate
+          : Math.trunc((ni.baseRate * (100 - longStayPct)) / 100);
+        baseCost += nightRate;
+        extraGuestsCost += extraAdults * ni.extraGuestRate;
+      }
 
       // Питомец
       const petCheck = document.getElementById('opt-pet');
