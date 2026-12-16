@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Домик у озера — два семейных дома в Лобаново</title>
+  <link rel="icon" type="image/png" href="images/brand/domik-u-ozera-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Manrope', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          colors: {
+            linen: '#F7F5F0',
+            linenDark: '#EFECE3',
+            forest: '#2F3E2E',
+            forestLight: '#3F523E',
+            moss: '#3A4D39',
+            mossSoft: '#C5CEBC',
+            clay: '#C27A48',
+            clayHover: '#AA6536',
+            graphite: '#1C1D1B',
+            nightBg: '#121714',
+            nightCard: '#19201C',
+            nightBorder: '#27332C'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      transition: background-color 0.45s ease, color 0.45s ease;
+      background-image: radial-gradient(rgba(47, 62, 46, 0.035) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .theme-surface {
+      transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes reviewsMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .reviews-track {
+      display: flex;
+      width: max-content;
+      animation: reviewsMarquee 42s linear infinite;
+    }
+    .reviews-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Анимация машины по скоростной трассе М-4 в сторону КП Лобаново */
+    @keyframes driveCar {
+      0% { transform: translate(347px, 115px) rotate(110deg); opacity: 0; }
+      10% { transform: translate(335px, 155px) rotate(115deg); opacity: 1; }
+      25% { transform: translate(295px, 210px) rotate(80deg); }
+      45% { transform: translate(320px, 280px) rotate(50deg); }
+      65% { transform: translate(415px, 320px) rotate(35deg); }
+      82% { transform: translate(480px, 385px) rotate(30deg); }
+      96% { transform: translate(585px, 442px) rotate(22deg); opacity: 1; }
+      100% { transform: translate(590px, 445px) rotate(22deg); opacity: 0; }
+    }
+    .animated-car {
+      animation: driveCar 7s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    /* Пульсация огня в костровой чаше */
+    @keyframes flameGlow {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .flame-pulse {
+      animation: flameGlow 2.4s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Интерактивный квиз: единая сетка плиток с тонкими линиями */
+    .quiz-grid {
+      display: grid;
+      gap: 1px;
+      background-color: #DDD7C9;
+      border: 1px solid #DDD7C9;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .quiz-card {
+      background-color: #FAF9F5;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .quiz-card:hover {
+      background-color: #FFFFFF;
+    }
+    .quiz-card.selected {
+      background-color: #FFFFFF;
+      box-shadow: inset 0 0 0 2px #2F3E2E;
+    }
+    .progress-line {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Галерея в карточках домов */
+    .gallery-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.5s ease;
+      cursor: zoom-in;
+    }
+    .gallery-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .gallery-slide.is-active:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.9);
+      color: #2F3E2E;
+      border: 1px solid rgba(47, 62, 46, 0.15);
+      box-shadow: 0 4px 14px rgba(28, 29, 27, 0.18);
+      opacity: 0.9;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .gallery-arrow--prev { left: 0.75rem; }
+    .gallery-arrow--next { right: 0.75rem; }
+    .gallery-arrow:hover { background: #FFFFFF; opacity: 1; }
+    [data-gallery]:hover .gallery-arrow { opacity: 1; }
+    @media (hover: none) {
+      .gallery-arrow { opacity: 1; }
+    }
+
+    .gallery-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .gallery-dot.is-active {
+      width: 1rem;
+      background: #FFFFFF;
+    }
+
+    /* Всплывающее уведомление в стиле сайта */
+    .site-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 14px);
+      max-width: min(92vw, 440px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #2F3E2E;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(28, 29, 27, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 80;
+    }
+    .site-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="bg-linen text-graphite font-sans antialiased selection:bg-forest selection:text-white">
+
+  <!-- ==================== 1. ШАПКА САЙТА (STICKY HEADER) ==================== -->
+  <header id="site-header" class="sticky top-0 z-40 backdrop-blur-md bg-linen/92 border-b border-stone-300/80 theme-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <a href="#top" class="inline-flex shrink-0 items-center gap-2 sm:gap-3">
+        <img src="images/brand/domik-u-ozera-icon.png" alt="" width="48" height="48"
+          class="h-9 w-9 rounded-lg sm:h-12 sm:w-12" />
+        <span class="whitespace-nowrap font-serif text-xl font-bold leading-none text-forest sm:text-2xl">Домик у озера</span>
+      </a>
+
+      <!-- Навигация (десктоп) -->
+      <nav class="hidden xl:flex items-center gap-4 2xl:gap-6 text-xs 2xl:text-sm font-medium whitespace-nowrap">
+        <a href="#comfort" class="hover:text-clay transition">Оснащение</a>
+        <a href="#houses" class="hover:text-clay transition">Дома</a>
+        <a href="#quiz" class="text-clay font-bold hover:underline transition">Выбери свой формат отдыха</a>
+        <a href="#territory" class="hover:text-clay transition">3D-план</a>
+        <a href="#route" class="hover:text-clay transition">Маршрут</a>
+        <a href="#reviews" class="hover:text-clay transition">Отзывы</a>
+        <a href="#journal" class="hover:text-clay transition">Журнал</a>
+        <a href="#faq" class="hover:text-clay transition">FAQ</a>
+        <a href="#booking" class="text-forest font-bold hover:text-clay transition" id="nav-booking-link">Бронирование</a>
+      </nav>
+
+      <!-- Правый блок: телефон для связи + кнопка заявки -->
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <!-- Телефон для связи -->
+        <a href="tel:+79645656488"
+          class="hidden md:inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-clay transition whitespace-nowrap">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+7 964 565-64-88</span>
+        </a>
+
+        <!-- Кнопка заявки -->
+        <button type="button" onclick="openLeadPopup()"
+          class="whitespace-nowrap px-3 py-2 sm:px-5 sm:py-2.5 rounded-full bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          Оставить заявку
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ПЕРВЫЙ ЭКРАН (HERO С РЕАЛЬНЫМ ФОТО ДОМА + ПОИСК ДАТ) ==================== -->
+  <section id="top" class="relative min-h-[90vh] flex flex-col justify-between overflow-hidden">
+    <!-- Реальное фото дома (день/вечер) -->
+    <img id="hero-bg-img"
+      src="images/house1-terrace.jpg"
+      alt="Дизайнерский скандинавский дом 100 м² с панорамными окнами в КП Лобаново"
+      class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 scale-105" />
+
+    <!-- Затемняющий градиент Kinfolk для читаемости белого текста -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35"></div>
+    <div id="hero-garland-glow" class="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-amber-400/25 to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 w-full text-white my-auto">
+      <div class="max-w-3xl">
+        <!-- Верхние бейджи -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            КП «Лобаново», 135 • Берег озера Чёрное
+          </span>
+
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-stone-200">
+            34 км от МКАД по скоростной М-4 без светофоров
+          </span>
+        </div>
+
+        <!-- Главный заголовок -->
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
+          Новый дизайнерский дом в берёзовой роще — 34 км от МКАД
+        </h1>
+
+        <p class="text-base sm:text-xl text-stone-200 leading-relaxed mb-8 max-w-2xl font-light">
+          Тишина и уединение у озера Чёрное: водяной тёплый пол по всему дому 100 м², собственная костровая чаша с дровами, крытая терраса 3 метра и бесконтактный заезд 24/7.
+        </p>
+
+        <!-- 3 ключевых триггера (без дешевых эмодзи, с тонкими 1px иконками) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8">
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+            <span class="text-xs sm:text-sm font-medium leading-snug">34 км по М-4 без светофоров</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="text-xs sm:text-sm font-medium leading-snug">2 дома по 100 м² с приватным двором</span>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <span class="text-xs sm:text-sm font-medium leading-snug">Бесконтактный заезд 24/7 через кейс</span>
+          </div>
+        </div>
+
+        <!-- Кнопки CTA -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#booking"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-clay hover:bg-clayHover text-white font-semibold text-base shadow-lg shadow-black/30 transition transform hover:-translate-y-0.5">
+            Выбрать даты и рассчитать
+          </a>
+          <a href="#quiz"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition">
+            Выбери свой формат отдыха →
+          </a>
+        </div>
+      </div>
+
+      <!-- Быстрая плашка «Свободные даты» (в стиле референса «Дача Инн Лес») -->
+      <div class="mt-12 p-6 sm:p-7 rounded-3xl bg-[#C5CEBC]/95 text-graphite shadow-2xl backdrop-blur-md border border-white/40">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-3">
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest leading-none">Свободные даты</div>
+            <div class="text-xs text-forest/90 mt-1.5 font-semibold">Будни 7 000 ₽ • Выходные 11 000 ₽</div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="quick-checkin" class="block text-[11px] uppercase tracking-wider text-forest/80 font-bold mb-1">Заезд (с 15:00)</label>
+            <input type="date" id="quick-checkin"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest/20 text-sm font-semibold text-graphite focus:outline-none focus:border-forest" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="quick-checkout" class="block text-[11px] uppercase tracking-wider text-forest/80 font-bold mb-1">Выезд (до 12:00)</label>
+            <input type="date" id="quick-checkout"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest/20 text-sm font-semibold text-graphite focus:outline-none focus:border-forest" />
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+            <div class="flex-1">
+              <label for="quick-guests" class="block text-[11px] uppercase tracking-wider text-forest/80 font-bold mb-1">Гости (дети &lt;7 — 0 ₽)</label>
+              <select id="quick-guests"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-forest/20 text-sm font-semibold text-graphite focus:outline-none focus:border-forest">
+                <option value="2-0">2 взрослых, без детей</option>
+                <option value="2-1">2 взрослых + 1 ребёнок до 7 лет</option>
+                <option value="2-2">2 взрослых + 2 детей до 7 лет</option>
+                <option value="3-0">3 взрослых (+1 000 ₽/сут.)</option>
+                <option value="4-0">4 взрослых (+2 000 ₽/сут.)</option>
+                <option value="6-0">6 гостей (макс. вместимость)</option>
+              </select>
+            </div>
+            <button type="button" onclick="applyQuickSearch()"
+              class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forestLight text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0 h-[44px]">
+              Показать
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ОБНОВЛЕННЫЙ БЛОК «ЗАБОТА О КАЖДОЙ ДЕТАЛИ» (РЕАЛЬНЫЕ ФОТО) ==================== -->
+  <section id="comfort" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="max-w-3xl mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-clay">Забота о каждой детали</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 mb-4 leading-tight">
+        Почему здесь отдыхается спокойно
+      </h2>
+      <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+        Мы заранее продумали всё, о чём обычно переживают перед поездкой за город: от теплоты пола зимой до безопасной парковки на 3 авто и ортопедических матрасов Askona.
+      </p>
+    </div>
+
+    <!-- 4 карточки с реальными фотографиями дома -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Карточка 1: Тёплый пол и кондиционер (Реальное фото интерьера) -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/living-kitchen.jpg" alt="Тёплый керамогранитный пол и кухня" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold backdrop-blur-sm">Климат 24/7</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-bold mb-2">Тёплый пол и климат</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Водяной тёплый пол по всей площади дома 100 м² — можно ходить босиком в любой мороз. Летом современный кондиционер сохраняет прохладу.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 2: Костровая чаша и плетеный заборчик (Реальное фото участка) -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/firepit-lawn.jpg" alt="Костровая чаша и приватная лужайка" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold backdrop-blur-sm">Живой огонь</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-bold mb-2">Костровая чаша и приватность</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Участки разделены деревянным плетёным заборчиком. У каждого дома своя лужайка, мангал и металлическая костровая чаша со стартовыми дровами.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 3: 3-метровая веранда и парковка (Реальное фото террасы) -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/terrace-lounge.jpg" alt="Просторная терраса с креслами" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold backdrop-blur-sm">Терраса 3 метра</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-bold mb-2">Терраса и парковка 1+2</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Широкая крытая терраса с креслами и столиком. 1 машиноместо за механическими воротами на участке + 2 свободных места прямо перед въездом.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 4: Askona и оснащение (Реальное фото спальни) -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-48 overflow-hidden relative">
+            <img src="images/bedroom-real.jpg" alt="Изолированная спальня с панорамными окнами и матрасом Askona" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold backdrop-blur-sm">Askona 160×200</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-bold mb-2">Оснащение без компромиссов</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Посудомоечная машина, духовка, гейзерная кофеварка, кресло-глайдер, Smart TV, скоростной Wi-Fi и доставка ВкусВилл / Ozon к воротам.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. ОБНОВЛЕННЫЙ БЛОК «ДВА ДОМА НА ВЫБОР» (РЕАЛЬНЫЙ ВИД СПЕРЕДИ) ==================== -->
+  <section id="houses" class="py-20 sm:py-28 bg-linenDark/80 border-y border-stone-300/70 theme-surface section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-clay">Два дома на выбор</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 mb-4 leading-tight">
+          Выберите свой дом в берёзовой роще
+        </h2>
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+          Оба дома абсолютно идентичны по площади (100 м²), планировке и премиальному оснащению. Ниже представлены реальные фотографии вида спереди каждого дома.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- КАРТОЧКА ДОМА №1 (РЕАЛЬНЫЙ ФАСАД СПЕРЕДИ: house1-front.jpg) -->
+        <div class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between theme-surface card-themed">
+          <div>
+            <div class="relative h-72 sm:h-80 overflow-hidden bg-linenDark" data-gallery="house1">
+              <!-- Слайды галереи -->
+              <div data-gallery-slides class="absolute inset-0">
+                <img src="images/house1-front.jpg" alt="Дом 134 — фасад" class="gallery-slide is-active" loading="eager">
+              </div>
+
+              <!-- Бейджи дома -->
+              <div class="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
+                <span class="px-4 py-1.5 rounded-full bg-forest text-white text-xs font-bold shadow-md">Дом 134</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/95 text-graphite text-xs font-semibold shadow-md">100 м² • 3 комнаты • до 6 гостей</span>
+              </div>
+
+              <!-- Счётчик фото -->
+              <span data-gallery-counter class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] font-semibold backdrop-blur-sm pointer-events-none">1 / 11</span>
+
+              <!-- Стрелки -->
+              <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Предыдущее фото" onclick="galleryStep('house1', -1, event)">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Следующее фото" onclick="galleryStep('house1', 1, event)">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+
+              <!-- Точки слайдов -->
+              <div data-gallery-dots class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
+
+              <div class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] font-medium backdrop-blur-sm pointer-events-none">
+                Нажмите, чтобы увеличить
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <h3 class="font-serif text-3xl font-bold mb-2">Дом 134</h3>
+              <p class="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed">
+                Отдельно стоящий каркасный дом в скандинавском стиле с графитовым фасадом, белыми террасными балками, панорамными окнами в пол, собственной костровой чашей и видом на берёзовую рощу.
+              </p>
+
+              <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>2 изолированные спальни с матрасами Askona 160×200 + раскладной диван в гостиной</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Тёплый пол по всему дому, кондиционер, посудомоечная машина и стабильный Wi-Fi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Металлическая костровая чаша, мангал, шампуры, решётки и стартовые дрова для розжига</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Кресло-глайдер у панорамных окон, Smart TV, духовка, СВЧ и гейзерная кофеварка</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Бесконтактный заезд 24/7 через кодовый кейс на террасе</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-stone-500 block">Будни / Выходные (за 2 гостей)</span>
+              <div class="flex items-baseline gap-1.5">
+                <strong class="text-2xl font-extrabold text-forest">7 000 ₽</strong>
+                <span class="text-sm text-stone-600">/ 11 000 ₽ сут.</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectHouseAndScroll('house1')"
+              class="px-6 py-3.5 rounded-2xl bg-forest hover:bg-forestLight text-white font-semibold text-sm transition cursor-pointer shadow-sm">
+              Выбрать Дом 134
+            </button>
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА ДОМА №2 (РЕАЛЬНЫЙ ФАСАД СПЕРЕДИ: house2-front.jpg) -->
+        <div class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between theme-surface card-themed">
+          <div>
+            <div class="relative h-72 sm:h-80 overflow-hidden bg-linenDark" data-gallery="house2">
+              <!-- Слайды галереи -->
+              <div data-gallery-slides class="absolute inset-0">
+                <img src="images/house2-front.jpg" alt="Дом 135 — фасад" class="gallery-slide is-active" loading="eager">
+              </div>
+
+              <!-- Бейджи дома -->
+              <div class="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
+                <span class="px-4 py-1.5 rounded-full bg-clay text-white text-xs font-bold shadow-md">Дом 135</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/95 text-graphite text-xs font-semibold shadow-md">100 м² • 3 комнаты • до 6 гостей</span>
+              </div>
+
+              <!-- Счётчик фото -->
+              <span data-gallery-counter class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] font-semibold backdrop-blur-sm pointer-events-none">1 / 13</span>
+
+              <!-- Стрелки -->
+              <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Предыдущее фото" onclick="galleryStep('house2', -1, event)">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Следующее фото" onclick="galleryStep('house2', 1, event)">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+
+              <!-- Точки слайдов -->
+              <div data-gallery-dots class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
+
+              <div class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] font-medium backdrop-blur-sm pointer-events-none">
+                Нажмите, чтобы увеличить
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <h3 class="font-serif text-3xl font-bold mb-2">Дом 135</h3>
+              <p class="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed">
+                Дом с полностью автономным входом, отделённый плетёным заборчиком. Своя 3-метровая терраса, индивидуальная костровая чаша, личная лужайка и мангальная зона.
+              </p>
+
+              <ul class="space-y-2.5 text-xs sm:text-sm text-stone-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>2 изолированные спальни с матрасами Askona 160×200 + раскладной диван в гостиной</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Тёплый пол по всему дому, кондиционер, посудомоечная машина и стабильный Wi-Fi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Металлическая костровая чаша, мангал, шампуры, решётки и стартовые дрова для розжига</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Кресло-глайдер у панорамных окон, Smart TV, духовка, СВЧ и гейзерная кофеварка</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-700 font-bold mt-0.5">✓</span>
+                  <span>Бесконтактный заезд 24/7 через кодовый кейс на террасе</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-stone-500 block">Будни / Выходные (за 2 гостей)</span>
+              <div class="flex items-baseline gap-1.5">
+                <strong class="text-2xl font-extrabold text-forest">7 000 ₽</strong>
+                <span class="text-sm text-stone-600">/ 11 000 ₽ сут.</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectHouseAndScroll('house2')"
+              class="px-6 py-3.5 rounded-2xl bg-forest hover:bg-forestLight text-white font-semibold text-sm transition cursor-pointer shadow-sm">
+              Выбрать Дом 135
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ИНТЕРАКТИВНЫЙ КВИЗ «ВЫБЕРИ СВОЙ ФОРМАТ ОТДЫХА» ==================== -->
+  <section id="quiz" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="p-6 sm:p-10 lg:p-12 rounded-3xl bg-white border border-stone-300/80 shadow-xl theme-surface card-themed">
+      
+      <!-- Тонкий прогресс-бар в самом верху -->
+      <div class="w-full bg-[#EAE5D9] h-1.5 rounded-full mb-6 overflow-hidden">
+        <div id="quiz-progress-bar" class="progress-line bg-clay h-full" style="width: 25%;"></div>
+      </div>
+
+      <!-- Заголовочная секция -->
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-clay block mb-1">
+          Подбор формата
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-graphite leading-tight" id="quiz-heading">
+          Выбери свой формат отдыха
+        </h2>
+        <p class="text-xs sm:text-base text-stone-600 mt-2 leading-relaxed" id="quiz-subheading">
+          Выберите подходящий вариант за 1 минуту — система автоматически сохранит ваши пожелания и передаст их напрямую при бронировании дома.
+        </p>
+      </div>
+
+      <!-- Строка шага и подсказки -->
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-6 text-xs uppercase tracking-wider text-stone-500 font-semibold">
+        <span id="quiz-step-label">Шаг 1 из 4</span>
+        <span id="quiz-click-hint" class="text-[11px] lowercase tracking-normal font-normal text-clay hidden sm:inline">1 клик для выбора</span>
+      </div>
+
+      <!-- ТЕЛО КВИЗА -->
+      <div id="quiz-body">
+
+        <!-- ШАГ 1: Формат отдыха (5 плиток в одной сетке + поле ввода своего варианта) -->
+        <div id="step-1" class="quiz-step space-y-4">
+          <div class="quiz-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Тишина и покой" onclick="pickOption(1, 'Тишина и покой', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Тишина и покой</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">перезагрузка, книги, прогулки к озеру</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Романтический уикенд" onclick="pickOption(1, 'Романтический уикенд', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Романтический уикенд</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">вдвоём, бокал вина на террасе, звёзды</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Семейный отдых" onclick="pickOption(1, 'Семейный отдых', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Семейный отдых</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">с детьми, своя лужайка, дети до 7 лет 0 ₽</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Праздник / ДР" onclick="pickOption(1, 'Праздник / ДР', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Праздник / ДР</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">день рождения, скидка 10% по промокоду</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6 sm:col-span-2" data-quiz-value="Поездка по работе" onclick="pickOption(1, 'Поездка по работе', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Поездка по работе</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">быстрый интернет, тишина и вид на сосны для глубокой концентрации</span>
+            </button>
+
+          </div>
+
+          <!-- Поле индивидуального варианта -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-linen border border-stone-200">
+            <label for="custom-format-input" class="block text-xs font-semibold text-stone-700 mb-2">
+              Или введите свой индивидуальный вариант отдыха:
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="custom-format-input" 
+                     placeholder="Например: хочу устроить предложение девушке, встречу друзей или поработать в тишине..." 
+                     onkeydown="if (event.key === 'Enter') { event.preventDefault(); handleCustomInput(); }"
+                     class="flex-1 px-4 py-3 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-graphite focus:outline-none focus:border-forest">
+              <button type="button" onclick="handleCustomInput()" class="px-6 py-3 rounded-xl bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-semibold transition shrink-0">
+                Продолжить →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ШАГ 2: Состав гостей -->
+        <div id="step-2" class="quiz-step space-y-4 hidden">
+          <div class="quiz-grid grid-cols-1 sm:grid-cols-3">
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Только вдвоём" onclick="pickOption(2, 'Только вдвоём', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Только вдвоём</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">2 взрослых, базовый тариф без доплат, матрас Askona</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Семья с детьми" onclick="pickOption(2, 'Семья с детьми', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Семья с детьми</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">2 взрослых и дети до 7 лет бесплатно</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Компания друзей" onclick="pickOption(2, 'Компания друзей', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Компания друзей</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">до 6 человек, 2 спальни и диван</span>
+            </button>
+
+          </div>
+
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-linen border border-stone-200 cursor-pointer hover:border-forest transition">
+            <input type="checkbox" id="pet-checkbox" class="mt-1 w-4 h-4 rounded accent-forest cursor-pointer">
+            <div>
+              <span class="text-xs sm:text-sm font-bold text-graphite block">Планируем приехать с любимым питомцем</span>
+              <span class="text-[11px] text-stone-500 block mt-0.5">У нас закрытая территория 21 сотка — питомцу будет комфортно и безопасно</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- ШАГ 3: Важные акценты отдыха -->
+        <div id="step-3" class="quiz-step space-y-3 hidden">
+          <div class="quiz-grid grid-cols-1 sm:grid-cols-2">
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Уютный вечер у костровой чаши" onclick="pickOption(3, 'Уютный вечер у костровой чаши', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Уютный вечер у костровой чаши</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Безопасный очаг с живым огнём, креслами и теплом под звёздами</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Вечера на террасе с пледом и чаем" onclick="pickOption(3, 'Вечера на террасе с пледом и чаем', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Вечера на террасе с пледом и чаем</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Широкая терраса 24 м², мягкие пледы, хвойный воздух и ароматный чай</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Лесная тишина и уединение" onclick="pickOption(3, 'Лесная тишина и уединение', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Лесная тишина и уединение</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Никаких заборов «окно в окно», звуки сосен и полное спокойствие</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Киновечер в гостиной с панорамными окнами" onclick="pickOption(3, 'Киновечер в гостиной с панорамными окнами', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Киновечер в гостиной с панорамными окнами</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Уютная зона отдыха, любимые фильмы и вид на вечерний лес</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6 sm:col-span-2" data-quiz-value="Активный отдых у озера" onclick="pickOption(3, 'Активный отдых у озера', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Активный отдых у озера</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Озеро Чёрное в 5 минутах пешком, сапборды, купание и прогулки</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ШАГ 4: Сроки заезда -->
+        <div id="step-4" class="quiz-step space-y-3 hidden">
+          <div class="quiz-grid grid-cols-1 sm:grid-cols-2">
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Будние дни (Пн-Чт)" onclick="pickOption(4, 'Будние дни (Пн-Чт)', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Будние дни (Пн–Чт)</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Максимальная тишина в роще и тариф ниже на 20%</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Выходные дни (Пт-Вс)" onclick="pickOption(4, 'Выходные дни (Пт-Вс)', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Выходные (Пт–Вс)</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Классический уикенд для полноценной перезагрузки</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Праздничная дата / День рождения" onclick="pickOption(4, 'Праздничная дата / День рождения', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Праздничная дата</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">День рождения, юбилей или памятное событие</span>
+            </button>
+
+            <button type="button" class="quiz-card w-full h-full text-left p-5 sm:p-6" data-quiz-value="Пока присматриваюсь на будущее" onclick="pickOption(4, 'Пока присматриваюсь на будущее', this)">
+              <strong class="font-bold text-base sm:text-lg block text-graphite">Пока присматриваюсь</strong>
+              <span class="text-xs text-stone-500 block mt-1.5 leading-snug">Хочу зафиксировать скидку и узнать свободные даты</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ШАГ 5: Финальный экран (подбор дома, подарок, мессенджеры и действия) -->
+        <div id="step-5" class="quiz-step space-y-4 hidden text-left">
+          
+          <!-- Карточка дома -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-linen border border-stone-200">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-clay">
+                Ваш идеальный подбор
+              </span>
+              <span class="text-xs font-semibold text-stone-500">Лобаново • 34 км от МКАД</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-graphite mt-1" id="quiz-final-house-title">
+              Дом №1 (100 м²)
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed" id="quiz-final-house-desc">
+              Панорамный коттедж 100 м² • Окружение берёз и сосен • Терраса 3 метра • 2 спальни и диван • Костровая чаша
+            </p>
+          </div>
+
+          <!-- Подарок за прохождение квиза -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-clay/10 border border-clay/25">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-clay mb-2">
+              Ваш закреплённый подарок при бронировании
+            </div>
+            <ul class="text-xs sm:text-sm text-graphite/80 space-y-1.5 leading-snug">
+              <li>— Охапка сухих берёзовых дров для вечернего костра</li>
+              <li>— Авторский согревающий травяной чай для заваривания на террасе</li>
+            </ul>
+          </div>
+
+          <!-- Выбор мессенджера -->
+          <div class="pt-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">
+              Отправить расчёт в мессенджер
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="sendQuizToMessenger('WhatsApp')"
+                class="w-full py-3 px-3 rounded-xl bg-white border border-stone-300 text-forest font-semibold text-xs hover:border-forest hover:bg-forest/5 transition">
+                WhatsApp
+              </button>
+
+              <button type="button" onclick="sendQuizToMessenger('Telegram')"
+                class="w-full py-3 px-3 rounded-xl bg-white border border-stone-300 text-forest font-semibold text-xs hover:border-forest hover:bg-forest/5 transition">
+                Telegram
+              </button>
+
+              <button type="button" onclick="sendQuizToMessenger('MAX')"
+                class="w-full py-3 px-3 rounded-xl bg-white border border-stone-300 text-forest font-semibold text-xs hover:border-forest hover:bg-forest/5 transition">
+                MAX
+              </button>
+            </div>
+          </div>
+
+          <!-- Основные действия -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a href="#booking" onclick="applyQuizToBookingForm()"
+              class="flex-1 py-3.5 px-5 rounded-xl bg-forest hover:bg-forestLight text-white font-semibold text-xs text-center transition shadow-sm">
+              Перейти к выбору дат в календаре →
+            </a>
+            <button type="button" onclick="openLeadPopupWithQuiz()"
+              class="py-3.5 px-5 rounded-xl bg-white border border-stone-300 text-graphite font-semibold text-xs hover:border-forest transition">
+              Оставить заявку
+            </button>
+          </div>
+
+          <!-- Сброс квиза -->
+          <div class="text-center sm:text-right">
+            <button type="button" onclick="quizReset()"
+              class="text-xs font-semibold text-stone-500 hover:text-clay underline underline-offset-4 transition">
+              Начать сначала
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Кнопки Назад / Далее -->
+      <div class="flex items-center justify-between border-t border-stone-200 pt-4 mt-6 hidden" id="quiz-nav-actions">
+        <button id="quiz-btn-back" type="button" onclick="quizGoBack()" class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-500 hover:text-graphite border border-stone-300 bg-white transition hidden">
+          ← Назад
+        </button>
+        <button id="quiz-btn-forward" type="button" onclick="quizGoForward()" class="ml-auto px-6 py-2.5 rounded-xl text-xs font-bold bg-forest text-white hover:bg-forestLight transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          Продолжить →
+        </button>
+      </div>
+
+    </div>
+  </section>
+  <!-- ==================== 6. 3D-ПЛАН УЧАСТКА ==================== -->
+  <section id="territory" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-clay">21 сотка в берёзовой роще</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2">
+          3D-план территории и расположение домов
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Реальный трехмерный архитектурный план участка: кликните на любую точку, чтобы изучить подробности.
+        </p>
+      </div>
+    </div>
+
+    <!-- КОНТЕЙНЕР 1: РЕАЛЬНЫЙ 3D-ПЛАН ИЗ ПРИЛОЖЕНИЯ С ИНТЕРАКТИВНЫМИ ТОЧКАМИ -->
+    <div id="territory-schema-view" class="w-full rounded-3xl bg-white border border-stone-200/90 p-4 sm:p-6 shadow-md theme-surface card-themed">
+      <div class="relative w-full rounded-2xl overflow-hidden bg-stone-900 border border-stone-300">
+        <!-- Реальный 3D-рендер участка -->
+        <img src="images/plan-3d-aerial.png" alt="3D-план участка 21 сотка КП Лобаново" class="w-full h-auto block select-none" />
+
+        <!-- Интерактивная плашка подсказки сверху -->
+        <div id="plan-inline-tooltip"
+          class="absolute top-4 left-4 right-4 sm:right-auto max-w-md p-4 rounded-2xl bg-forest/95 text-white backdrop-blur-md shadow-xl border border-white/20">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="tooltip-badge" class="px-2.5 py-0.5 rounded-full bg-clay text-[10px] font-bold uppercase tracking-wider">
+              Дом 134 (100 м²)
+            </span>
+            <span class="text-[11px] text-stone-300">Нажмите на маркеры</span>
+          </div>
+          <p id="tooltip-text" class="text-xs sm:text-sm font-medium leading-relaxed">
+            Отдельно стоящий дом с собственной лужайкой, 3-метровой верандой и костровой чашей в березах.
+          </p>
+        </div>
+
+        <!-- Интерактивные точки (маркеры) поверх реального 3D-плана -->
+        <!-- Дом 1 -->
+        <button type="button" onclick="updatePlanTooltip('Дом 134 (100 м²)', 'Отдельно стоящий каркасный дом 2025 г. со своей лужайкой, 3-метровой террасой и видом на рощу.')"
+          class="absolute top-[48%] left-[54%] w-8 h-8 -ml-4 -mt-4 rounded-full bg-forest text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
+          134
+        </button>
+
+        <!-- Дом 2 -->
+        <button type="button" onclick="updatePlanTooltip('Дом 135 (100 м²)', 'Второй автономный дом со своей лужайкой, террасой 3 метра и костровой чашей.')"
+          class="absolute top-[28%] left-[71%] w-8 h-8 -ml-4 -mt-4 rounded-full bg-clay text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
+          135
+        </button>
+
+        <!-- Костровая чаша -->
+        <button type="button" onclick="updatePlanTooltip('Костровые чаши', 'Металлические чаши с дровами для живого огня на деревянных настилах у каждого дома.')"
+          class="absolute top-[68%] left-[62%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-amber-500 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer flame-pulse">
+          🔥
+        </button>
+
+        <!-- Парковка -->
+        <button type="button" onclick="updatePlanTooltip('Парковка 1 + 2 места', '1 парковочное место за механическими воротами на территории + 2 свободных места перед въездом.')"
+          class="absolute top-[72%] left-[74%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-slate-700 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
+          P
+        </button>
+
+        <!-- Плетеный забор -->
+        <button type="button" onclick="updatePlanTooltip('Плетёный заборчик', 'Эстетичный деревянный плетёный забор разделяет зоны отдыха обоих домов, обеспечивая приватность.')"
+          class="absolute top-[42%] left-[68%] w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-amber-800 text-white border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold hover:scale-125 transition cursor-pointer">
+          ☵
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
+        <span>Территория 21 сотка • Охраняемый КП «Лобаново» с пропускной системой</span>
+        <span>Нажимайте на цифры 1, 2, 🔥, P на плане</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. ОБНОВЛЕННЫЙ МАРШРУТ «ПРИРОДА ВОКРУГ ВАС» (ПО ОБРАЗЦУ ФОТО №1 И ВАШИМ КАРТАМ) ==================== -->
+  <section id="route" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Заголовок в стиле референса (Фото №1) -->
+      <div class="text-center max-w-4xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-clay">34 км от МКАД по скоростной М-4 «Дон»</span>
+        <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold mt-2 leading-[1.08] text-forest">
+          Природа вокруг вас.<br />Привычный комфорт рядом
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+          Дорога занимает всего 30–35 минут без светофоров. По пути — магазин «Проферма» со свежим мясом, а такси заезжает прямо к воротам участка.
+        </p>
+      </div>
+
+      <!-- Переключатель вкладок карты -->
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex p-1.5 rounded-2xl bg-white border border-stone-300 shadow-sm theme-surface card-themed">
+          <button type="button" id="btn-map-illustrated" onclick="switchMapMode('illustrated')"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition cursor-pointer">
+            Гравюрный маршрут от Москвы
+          </button>
+          <button type="button" id="btn-map-lake" onclick="switchMapMode('lake')"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer">
+            Схема посёлка КП Лобаново (Фото КП)
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto">
+        <!-- ВКЛАДКА 1: ГРАВЮРНАЯ КОМПОЗИЦИЯ ПО ФОТО №1 (ЦЕНТРАЛЬНАЯ КАРТА + ПЛАВАЮЩИЕ ФОТОКАРТОЧКИ) -->
+        <div id="map-view-illustrated" class="w-full">
+          
+          <!-- Главный художественный блок (Иллюстрация + Полароиды с реальными фото) -->
+          <div class="relative rounded-3xl bg-[#FAF8F2] border border-stone-300/80 p-4 sm:p-6 lg:p-8 shadow-xl overflow-hidden mb-8">
+            
+            <!-- Левая фото-карточка (такси прямо до ворот участка) -->
+            <div class="hidden lg:block absolute left-6 top-10 z-20 w-60 p-3 bg-white rounded-2xl shadow-xl border border-stone-200 rotate-[-2.5deg] hover:rotate-0 hover:scale-105 transition-all duration-300">
+              <div class="h-36 rounded-xl overflow-hidden mb-2.5 bg-stone-100">
+                <img src="images/fence-privacy.jpg" alt="Подъездная лесная дорога к участку" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5 text-center bg-linen rounded-xl">
+                <span class="font-serif font-bold text-sm text-forest block leading-snug">Удобно приехать<br />на такси и каршеринге</span>
+                <span class="text-[10px] text-stone-500 block mt-0.5">пропуск прямо к участку</span>
+              </div>
+            </div>
+
+            <!-- Правая фото-карточка (охраняемая территория КП Лобаново) -->
+            <div class="hidden lg:block absolute right-6 top-8 z-20 w-60 p-3 bg-white rounded-2xl shadow-xl border border-stone-200 rotate-[2.5deg] hover:rotate-0 hover:scale-105 transition-all duration-300">
+              <div class="h-36 rounded-xl overflow-hidden mb-2.5 bg-stone-100">
+                <img src="images/house1-front.jpg" alt="Охраняемая территория дома в КП Лобаново" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5 text-center bg-[#C5CEBC]/60 rounded-xl">
+                <span class="font-serif font-bold text-sm text-forest block leading-snug">Закрытая охраняемая<br />территория</span>
+                <span class="text-[10px] text-forest/80 block mt-0.5">КП «Лобаново», 135</span>
+              </div>
+            </div>
+
+            <!-- Плавающие бейджи в стиле референса (Фото №2) -->
+            <div class="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 gap-3 pointer-events-none">
+              <div class="px-4 py-2 rounded-2xl bg-[#E2E8DC] text-forest text-xs font-bold shadow-md border border-forest/15">
+                Доставка еды из магазинов и ресторанов
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-white text-forest text-xs font-bold shadow-md border border-stone-200">
+                Асфальтированный подъезд
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-[#E8DCCB] text-[#8C4F27] text-xs font-bold shadow-md border border-[#8C4F27]/20">
+                Проферма: свежее мясо по пути
+              </div>
+            </div>
+
+            <!-- Центральный художественный блок маршрута: Высокодетализированная гравюра + живые авто -->
+            <div class="w-full max-w-4xl mx-auto relative z-10">
+              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-[#2F3E2E]/20 bg-[#F6F3EB] shadow-md">
+                
+                <!-- 1. Фоновая растрово-офортная гравюра тушью (стиль фото №2) -->
+                <img src="images/route-map-panoramic.jpg" 
+                     alt="Гравюрная карта маршрута Москва — КП Лобаново" 
+                     class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none opacity-95">
+
+                <!-- 2. Векторный интерактивный слой с трассой М-4 и анимированными машинами -->
+                <svg id="index-route-svg" viewBox="0 0 1376 768" class="absolute inset-0 w-full h-full select-none">
+                  <defs>
+                    <linearGradient id="indexRoadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#2F3E2E" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#243023" stop-opacity="0.95" />
+                    </linearGradient>
+                    <filter id="indexCarShadow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="1" dy="2.5" stdDeviation="2.2" flood-color="#1E231F" flood-opacity="0.35" />
+                    </filter>
+                  </defs>
+
+                  <!-- Траектория скоростной трассы М-4 «Дон» (старт перенесен ниже по розовой линии) -->
+                  <path id="index-highway-track" 
+                        d="M 671,205 C 645,235 650,265 675,290 C 650,325 650,360 666,395 C 672,425 684,455 680,480 C 695,510 690,545 676,575 C 670,600 705,625 745,645 C 790,668 850,679 920,678 C 980,677 1020,674 1055,671"
+                        fill="none" 
+                        stroke="url(#indexRoadGrad)" 
+                        stroke-width="26" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        opacity="0.85" />
+
+                  <path d="M 671,205 C 645,235 650,265 675,290 C 650,325 650,360 666,395 C 672,425 684,455 680,480 C 695,510 690,545 676,575 C 670,600 705,625 745,645 C 790,668 850,679 920,678 C 980,677 1020,674 1055,671"
+                        fill="none" 
+                        stroke="#FAF8F2" 
+                        stroke-width="19" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        opacity="0.95" />
+
+                  <path d="M 671,205 C 645,235 650,265 675,290 C 650,325 650,360 666,395 C 672,425 684,455 680,480 C 695,510 690,545 676,575 C 670,600 705,625 745,645 C 790,668 850,679 920,678 C 980,677 1020,674 1055,671"
+                        fill="none" 
+                        stroke="#2F3E2E" 
+                        stroke-width="1.6" 
+                        stroke-dasharray="8 6" 
+                        class="road-dash-stream" />
+
+                  <!-- АНИМИРОВАННЫЕ МАШИНКИ (Едут плавно через requestAnimationFrame) -->
+                  <!-- Машина 1: Семейный SUV -->
+                  <g id="idx-car-1" filter="url(#indexCarShadow)">
+                    <rect x="-14" y="-7.5" width="28" height="15" rx="4.5" fill="#C27A48" stroke="#1C1D1B" stroke-width="1.4" />
+                    <rect x="-5" y="-5.5" width="10" height="11" rx="2" fill="#FAF8F2" stroke="#1C1D1B" stroke-width="1" opacity="0.9" />
+                    <rect x="-7" y="-2" width="14" height="4" rx="2" fill="#2F3E2E" stroke="#1C1D1B" stroke-width="0.8" />
+                    <rect x="-11" y="-9" width="6" height="2.5" rx="1" fill="#1C1D1B" />
+                    <rect x="5" y="-9" width="6" height="2.5" rx="1" fill="#1C1D1B" />
+                    <rect x="-11" y="6.5" width="6" height="2.5" rx="1" fill="#1C1D1B" />
+                    <rect x="5" y="6.5" width="6" height="2.5" rx="1" fill="#1C1D1B" />
+                  </g>
+
+                  <!-- Машина 2: Такси / Каршеринг с шашечками -->
+                  <g id="idx-car-2" filter="url(#indexCarShadow)">
+                    <rect x="-13" y="-7" width="26" height="14" rx="4" fill="#E5A83B" stroke="#1C1D1B" stroke-width="1.3" />
+                    <rect x="-4" y="-5" width="9" height="10" rx="1.8" fill="#FAF8F2" stroke="#1C1D1B" stroke-width="0.9" opacity="0.9" />
+                    <rect x="-3" y="-2" width="6" height="4" rx="1.5" fill="#1C1D1B" />
+                    <rect x="-2" y="-1.2" width="4" height="2.4" rx="1" fill="#FEF08A" />
+                    <rect x="-10" y="-8.5" width="5.5" height="2.3" rx="1" fill="#1C1D1B" />
+                    <rect x="4.5" y="-8.5" width="5.5" height="2.3" rx="1" fill="#1C1D1B" />
+                    <rect x="-10" y="6.2" width="5.5" height="2.3" rx="1" fill="#1C1D1B" />
+                    <rect x="4.5" y="6.2" width="5.5" height="2.3" rx="1" fill="#1C1D1B" />
+                  </g>
+
+                  <!-- Машина 3: Изумрудный седан -->
+                  <g id="idx-car-3" filter="url(#indexCarShadow)">
+                    <rect x="-12.5" y="-6.5" width="25" height="13" rx="3.5" fill="#2F3E2E" stroke="#FAF8F2" stroke-width="1" />
+                    <rect x="-4" y="-4.5" width="8" height="9" rx="1.5" fill="#EFECE3" opacity="0.85" />
+                    <rect x="-9.5" y="-7.8" width="5" height="2" rx="0.8" fill="#111613" />
+                    <rect x="4.5" y="-7.8" width="5" height="2" rx="0.8" fill="#111613" />
+                    <rect x="-9.5" y="5.8" width="5" height="2" rx="0.8" fill="#111613" />
+                    <rect x="4.5" y="5.8" width="5" height="2" rx="0.8" fill="#111613" />
+                  </g>
+                </svg>
+
+              </div>
+              
+              <!-- Подсказка под картой -->
+              <div class="mt-3 flex items-center justify-between text-xs text-stone-500 px-1">
+                <span>Скоростная трасса без светофоров • 110–130 км/ч</span>
+                <a href="../public/route-map.html" target="_blank" class="text-clay font-bold hover:underline">
+                  Открыть полноэкранную интерактивную карту ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижний ряд информационных карточек (Такси прямо до участка + Проферма и рестораны + Точный адрес) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Карточка 1: Такси и каршеринг (исправлено по замечанию пользователя) -->
+            <div class="rounded-3xl bg-white p-6 shadow-sm border border-stone-200/90 flex flex-col justify-between theme-surface card-themed">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs uppercase tracking-wider text-stone-500 font-bold">Прямо до участка</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-forest mb-2">Такси и каршеринг</h3>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed space-y-2">
+                  <span>Машина довозит вас прямо <strong>до ворот участка</strong>, а не оставляет на КПП посёлка.</span><br />
+                  <span class="block mt-1.5 text-stone-700">Мы заранее оформляем гостевой пропуск через шлагбаум КП к вашему времени — такси и каршеринг заезжают без задержек. 30–35 минут от МКАД.</span>
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-stone-100 text-[11px] text-stone-500 font-medium">
+                Яндекс Go • Ситимобил • Делимобиль
+              </div>
+            </div>
+
+            <!-- Карточка 2: Магазин «Проферма» и рестораны по пути -->
+            <div class="rounded-3xl bg-[#FAF9F5] p-6 shadow-sm border border-stone-300/80 flex flex-col justify-between theme-surface card-themed">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  <span class="text-xs uppercase tracking-wider text-stone-500 font-bold">Мясо и еда по пути</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-forest mb-2">Проферма, свежее мясо</h3>
+                <div class="text-xs sm:text-sm text-stone-600 space-y-2">
+                  <p>• <strong>Магазин «Проферма» (свежее мясо):</strong> фермерское мясо для шашлыка, маринованные стейки, сыры и молочная продукция.</p>
+                  <p>• <strong>Ресторан «Ферма» (★5):</strong> стейк-хаус и блюда из дровяной печи.</p>
+                  <p>• <strong>Кафе «Плов №1» & Барыбино:</strong> восточная кухня, «Пятёрочка» и «Фортуна» (уголь, розжиг, напитки в 7 мин).</p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-stone-200 text-[11px] text-stone-500 font-medium">
+                Доставка ВкусВилл и Ozon к воротам
+              </div>
+            </div>
+
+            <!-- Карточка 3: Точный адрес и навигация -->
+            <div class="rounded-3xl bg-white p-6 shadow-sm border border-stone-200/90 flex flex-col justify-between theme-surface card-themed">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-clay"></span>
+                  <span class="text-xs uppercase tracking-wider text-stone-500 font-bold">Навигатор</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-forest mb-2">Точный адрес</h3>
+                <p class="text-xs sm:text-sm text-stone-700 font-medium leading-relaxed mb-3">
+                  Московская область, городской округ Домодедово, село Лобаново, КП «Лобаново», 135
+                </p>
+                <p class="text-xs text-stone-500 leading-relaxed">
+                  Асфальтированный освещённый подъезд круглый год. Зимой дороги посёлка регулярно чистит трактор.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-stone-100 flex flex-col gap-2">
+                <a href="https://yandex.ru/maps/1/moscow-and-moscow-oblast/house/kp_lobanovo_135/Z04YfwRiTEUDQFtvfX9xeXxjZw==/?ll=37.940546%2C55.301317&z=15.05"
+                  target="_blank" rel="noopener noreferrer"
+                  class="w-full py-2.5 px-4 rounded-xl bg-forest hover:bg-forestLight text-white text-xs font-semibold text-center transition">
+                  Маршрут в Яндекс.Картах ↗
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: СХЕМА ПОСЁЛКА КП ЛОБАНОВО (ФОТО КП ПО ЗАГРУЖЕННОМУ ФОТО №2) -->
+        <div id="map-view-lake" class="hidden w-full max-w-5xl mx-auto">
+          <div class="rounded-3xl bg-white p-4 sm:p-6 border border-stone-200/90 shadow-md theme-surface card-themed">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-clay">Фото КП и границы посёлка</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-0.5">Схема посёлка КП Лобаново у озера Чёрное</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-800 text-xs font-bold">Береговая линия</span>
+            </div>
+
+            <!-- Реальное фото карты КП №2, загруженное пользователем -->
+            <div class="w-full rounded-2xl overflow-hidden border border-stone-300 bg-stone-100 shadow-inner">
+              <img src="images/map-lobanovo-settlement.png" alt="Схема посёлка КП Лобаново и озера Чёрное" class="w-full h-auto block select-none" />
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="text-xs sm:text-sm text-stone-700 space-y-1.5">
+                <p>• <strong>Расположение:</strong> Участки 134 и 135 на территории КП «Лобаново» прямо на берегу озера Чёрное.</p>
+                <p>• <strong>Безопасность:</strong> Закрытый периметр, въезд только по гостевому пропуску через КПП.</p>
+                <p>• <strong>Точный адрес:</strong> Московская область, г.о. Домодедово, село Лобаново, КП «Лобаново», 135.</p>
+              </div>
+              <div class="flex justify-start md:justify-end gap-3">
+                <a href="https://yandex.ru/maps/1/moscow-and-moscow-oblast/house/kp_lobanovo_135/Z04YfwRiTEUDQFtvfX9xeXxjZw==/?ll=37.940546%2C55.301317&z=15.05"
+                  target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-semibold transition">
+                  Открыть в Яндекс.Картах ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. ОТЗЫВЫ ГОСТЕЙ ==================== -->
+  <section id="reviews" class="relative py-20 sm:py-28 overflow-hidden text-white">
+    <img src="images/houses-summer.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Живые впечатления</span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-bold mt-2 leading-tight">
+          О чём рассказывают наши гости
+        </h2>
+        <p id="review-status" role="status" class="text-sm text-stone-200 mt-3">Отзывы гостей доступны в объявлениях на Авито.</p>
+      </div>
+
+      <ul id="avito-reviews" aria-label="Отзывы с Авито" hidden style="display: none"
+        class="flex snap-x gap-4 overflow-x-auto pb-4"></ul>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-4">
+        <a id="review-house-134" href="https://www.avito.ru/domodedovo/doma_dachi_kottedzhi/3-k._dom_100_m_7514937473"
+          target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/40 px-4 py-2 text-sm font-semibold hover:bg-white/10">Дом 134 на Авито</a>
+        <a id="review-house-135" href="https://www.avito.ru/domodedovo/doma_dachi_kottedzhi/3-k._dom_100_m_7323002563"
+          target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/40 px-4 py-2 text-sm font-semibold hover:bg-white/10">Дом 135 на Авито</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      if (!/^https?:$/.test(location.protocol)) return;
+
+      const list = document.getElementById('avito-reviews');
+      const status = document.getElementById('review-status');
+      let loading = false;
+      let lastResponse;
+
+      async function refreshReviews() {
+        if (document.hidden || loading) return;
+
+        loading = true;
+        try {
+          const response = await fetch('/api/reviews', { signal: AbortSignal.timeout(25_000) });
+          const data = response.ok ? await response.json() : null;
+          const reviews = data?.status === 'ok' && Array.isArray(data.reviews)
+            ? data.reviews.filter(review =>
+              review && ['134', '135'].includes(review.house) &&
+              Number.isInteger(review.score) && review.score >= 1 && review.score <= 5 &&
+              typeof review.text === 'string' && review.text.trim())
+            : [];
+          const signature = JSON.stringify(reviews);
+          if (signature === lastResponse) return;
+
+          list.replaceChildren(...reviews.map(review => {
+            const card = document.createElement('li');
+            card.className = 'w-[min(80vw,24rem)] shrink-0 snap-start break-words rounded-2xl border border-white/20 bg-black/50 p-5 sm:p-7';
+
+            const title = document.createElement('p');
+            title.className = 'mb-3 font-semibold text-amber-200';
+            title.textContent = 'Дом № ' + review.house + ' · Оценка ' + review.score + ' из 5';
+
+            const quote = document.createElement('p');
+            quote.className = 'whitespace-pre-line text-sm leading-relaxed text-stone-100';
+            quote.textContent = review.text;
+
+            card.append(title, quote);
+            return card;
+          }));
+          status.textContent = reviews.length
+            ? 'Последние отзывы с Авито'
+            : 'Отзывы гостей доступны в объявлениях на Авито.';
+          list.hidden = !reviews.length;
+          list.style.display = reviews.length ? '' : 'none';
+          lastResponse = signature;
+        } catch {
+          if (!lastResponse || list.hidden) status.textContent = 'Отзывы гостей доступны в объявлениях на Авито.';
+        } finally {
+          loading = false;
+        }
+      }
+
+      refreshReviews();
+      setInterval(refreshReviews, 600_000);
+      document.addEventListener('visibilitychange', refreshReviews);
+    })();
+  </script>
+
+  <!-- ==================== 10. «ДАЧНЫЙ ЖУРНАЛ» (СОХРАНЕНО: HAPPY И НОВОГОДНИЕ ДАТЫ) ==================== -->
+  <section id="journal" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="max-w-2xl mb-14">
+      <h2 class="font-serif text-4xl sm:text-6xl font-bold leading-none">
+        Дачный журнал
+      </h2>
+      <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+        Специальные подарки для именинников, новогодние каникулы и клуб постоянных гостей.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Карточка 1: HAPPY -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-56 bg-[#F3ECE0] relative flex flex-col items-center justify-center p-6 text-center border-b border-stone-200/80">
+            <span class="text-xs uppercase tracking-widest text-forest font-bold mb-1">Подарок именинникам</span>
+            <div class="font-serif text-2xl text-forest font-semibold">Промокод</div>
+            <div class="font-hand text-6xl text-clay font-bold leading-none mt-1">Happy</div>
+            <span class="text-xs text-forest/80 mt-2">Скидка 10% на проживание</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <h3 class="font-serif text-2xl font-bold mb-2">Скидка 10% на День Рождения</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Дарим скидку 10% на проживание по промокоду <strong>HAPPY</strong>! Действует за 3 дня до и 3 дня после дня рождения одного из гостей.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 sm:px-8 sm:pb-8">
+          <button type="button" onclick="applyPromoAndScroll('HAPPY')"
+            class="w-full py-3.5 px-4 rounded-xl bg-forest/10 hover:bg-forest hover:text-white text-forest font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Применить промокод HAPPY в расчёте →
+          </button>
+        </div>
+      </article>
+
+      <!-- Карточка 2: Новый год -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-56 bg-[#F3ECE0] relative flex flex-col items-center justify-center p-6 text-center border-b border-stone-200/80">
+            <span class="text-xs uppercase tracking-widest text-forest font-bold mb-1">Зима в берёзовой роще</span>
+            <div class="font-serif text-2xl text-forest font-semibold">Открыли</div>
+            <div class="font-hand text-5xl text-clay font-bold leading-tight">Новогодние даты</div>
+            <span class="text-xs text-forest/80 mt-1">Тёплый пол и живой огонь в чаше</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <h3 class="font-serif text-2xl font-bold mb-2">Новогодние каникулы ждут вас</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Встречайте праздники в кругу близких: уличные гирлянды, живой огонь в костровой чаше, тишина заснеженного леса и домашнее тепло.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 sm:px-8 sm:pb-8">
+          <a href="#booking"
+            class="block text-center w-full py-3.5 px-4 rounded-xl bg-clay/10 hover:bg-clay hover:text-white text-clay font-semibold text-xs sm:text-sm transition">
+            Посмотреть свободные даты →
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 3: Клуб друзей -->
+      <article class="rounded-3xl bg-white border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between theme-surface card-themed">
+        <div>
+          <div class="h-56 bg-[#F3ECE0] relative flex flex-col items-center justify-center p-6 text-center border-b border-stone-200/80">
+            <span class="text-xs uppercase tracking-widest text-forest font-bold mb-1">Программа лояльности</span>
+            <div class="font-serif text-2xl text-forest font-semibold">Клуб друзей</div>
+            <div class="font-hand text-5xl text-forest font-bold leading-tight">Скидки до 7%</div>
+            <span class="text-xs text-clay font-semibold mt-1">Со 2-й, 4-й и 7-й поездки</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <h3 class="font-serif text-2xl font-bold mb-2">Для тех, кто возвращается</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Ценим постоянных гостей: после 1-й поездки — статус <strong>«Знакомство» (−3%)</strong>, после 3-й — <strong>«Дружба» (−5%)</strong>, а после 6-й — <strong>«Близкий круг» (−7%)</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 sm:px-8 sm:pb-8">
+          <button type="button" onclick="openLeadPopup()"
+            class="w-full py-3.5 px-4 rounded-xl bg-stone-100 hover:bg-forest hover:text-white text-graphite font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Уточнить свою скидку
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 11. ЧАСТЫЕ ВОПРОСЫ ПЕРЕД ПОЕЗДКОЙ (FAQ АККОРДЕОН) ==================== -->
+  <section id="faq" class="py-20 sm:py-28 bg-linenDark/85 border-y border-stone-300/70 theme-surface section-alt">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-clay">Полезно знать заранее</span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-bold mt-2 leading-tight">
+          Ответы на частые вопросы перед поездкой
+        </h2>
+      </div>
+
+      <div class="divide-y divide-stone-300/80 border-y border-stone-300/80">
+        <!-- Вопрос 1 -->
+        <div class="py-5">
+          <button type="button" onclick="toggleFaq(0)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+            <span class="font-bold text-base sm:text-lg group-hover:text-clay transition">Территория тишины после 22:00</span>
+            <span id="faq-icon-0" class="w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center text-sm shrink-0 transition">✕</span>
+          </button>
+          <div id="faq-body-0" class="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed space-y-2 pr-6">
+            <p>Мы бережно относимся к природе и спокойному отдыху наших гостей, поэтому после 22:00 на улице действует режим тишины.</p>
+            <p>• Запрещена громкая музыка на улице в течение всего дня.</p>
+            <p>• Запрещены шумные вечеринки и пиротехника на участке.</p>
+          </div>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="py-5">
+          <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+            <span class="font-bold text-base sm:text-lg group-hover:text-clay transition">Что привозить с собой?</span>
+            <span id="faq-icon-1" class="w-8 h-8 rounded-full bg-white border border-stone-300 text-graphite flex items-center justify-center text-sm shrink-0 transition">+</span>
+          </button>
+          <div id="faq-body-1" class="hidden mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed pr-6 space-y-1.5">
+            <p>• Удобную одежду и сменную обувь (по дому ходим без уличной обуви — теплый пол).</p>
+            <p>• Продукты и напитки (или закажите доставку ВкусВилл прямо к воротам).</p>
+            <p>• Уголь для мангала (стартовые дрова для розжига мы предоставляем бесплатно; доп. охапку для костра можно добавить за 500 ₽).</p>
+          </div>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="py-5">
+          <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+            <span class="font-bold text-base sm:text-lg group-hover:text-clay transition">Кухня, посуда и доставка еды</span>
+            <span id="faq-icon-2" class="w-8 h-8 rounded-full bg-white border border-stone-300 text-graphite flex items-center justify-center text-sm shrink-0 transition">+</span>
+          </button>
+          <div id="faq-body-2" class="hidden mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed pr-6">
+            В доме полноценная кухня: плита, духовка, посудомойка, СВЧ, холодильник, гейзерная кофеварка, бокалы для вина и набор посуды на 6 персон. Работает доставка ВкусВилл, Ozon и рестораны города Домодедово.
+          </div>
+        </div>
+
+        <!-- Вопрос 4 -->
+        <div class="py-5">
+          <button type="button" onclick="toggleFaq(3)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+            <span class="font-bold text-base sm:text-lg group-hover:text-clay transition">Бесконтактный заезд 24/7 и залог</span>
+            <span id="faq-icon-3" class="w-8 h-8 rounded-full bg-white border border-stone-300 text-graphite flex items-center justify-center text-sm shrink-0 transition">+</span>
+          </button>
+          <div id="faq-body-3" class="hidden mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed pr-6">
+            Заезд — после 15:00, выезд — до 12:00. Ключи ждут вас в кодовом кейсе на террасе, заехать можно в любое время. Возвратный страховой залог составляет 5 000 ₽ (возвращается в день выезда при соблюдении правил). Курение в доме строго запрещено.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. ПОЛНЫЙ КАЛЕНДАРЬ И КАЛЬКУЛЯТОР БРОНИРОВАНИЯ ==================== -->
+  <section id="booking" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-clay">Онлайн-календарь и расчёт</span>
+      <h2 class="font-serif text-4xl sm:text-6xl font-bold mt-2 mb-3 leading-tight">
+        Выберите даты и рассчитайте стоимость отдыха
+      </h2>
+      <p class="text-stone-600 text-base sm:text-lg">
+        Выберите дом, кликните даты заезда и выезда в календаре, укажите количество гостей и доп. услуги.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- ЛЕВАЯ КОЛОНКА (7/12) -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- 1. Выбор дома -->
+        <div class="p-6 rounded-3xl bg-white border border-stone-200/90 shadow-sm theme-surface card-themed">
+          <span class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">1. Выберите дом</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" id="house-tab-1" onclick="setBookingHouse('house1')"
+              class="p-4 rounded-2xl border-2 border-forest bg-forest/5 text-left transition cursor-pointer">
+              <div class="font-bold text-base text-forest">Дом 134 (100 м²)</div>
+              <div class="text-xs text-stone-500 mt-0.5">3 комнаты • до 6 гостей</div>
+            </button>
+            <button type="button" id="house-tab-2" onclick="setBookingHouse('house2')"
+              class="p-4 rounded-2xl border-2 border-stone-200 hover:border-forest/50 text-left transition cursor-pointer">
+              <div class="font-bold text-base text-stone-800">Дом 135 (100 м²)</div>
+              <div class="text-xs text-stone-500 mt-0.5">3 комнаты • до 6 гостей</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Календарь занятости -->
+        <div class="p-6 rounded-3xl bg-white border border-stone-200/90 shadow-sm theme-surface card-themed">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-stone-500">2. Календарь дат</span>
+              <span class="text-xs sm:text-sm font-medium text-stone-700" id="calendar-hint" aria-live="polite">Выберите дату заезда, затем дату выезда</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="shiftCalendarMonth(-1)" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 cursor-pointer bg-white text-graphite">← Пред.</button>
+              <button type="button" onclick="resetDates()" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 cursor-pointer bg-white text-graphite">Сбросить</button>
+              <button type="button" onclick="shiftCalendarMonth(1)" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 cursor-pointer bg-white text-graphite">След. →</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs mb-5 pb-3 border-b border-stone-200/80">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400"></span> Будни: 7 000 ₽</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400"></span> Выходные (Пт–Сб): 11 000 ₽</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300"></span> Занято</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest"></span> Выбрано</span>
+          </div>
+
+          <div id="calendar-grids" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <p id="calendar-status" role="status" class="text-stone-600">Проверяем календарь Авито…</p>
+            <a id="booking-avito" href="https://www.avito.ru/domodedovo/doma_dachi_kottedzhi/3-k._dom_100_m_7514937473"
+              data-house="134" target="_blank" rel="noopener noreferrer" class="font-bold text-forest underline underline-offset-4">Дом 134 на Авито</a>
+          </div>
+        </div>
+
+        <!-- 3. Гости -->
+        <div class="p-6 rounded-3xl bg-white border border-stone-200/90 shadow-sm theme-surface card-themed">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">3. Гости (до 6 человек в доме)</span>
+            <span class="text-xs font-semibold text-forest" id="guests-total-badge">Всего: 2 чел. из 6</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-linen theme-surface section-alt">
+              <div>
+                <div class="font-semibold text-sm sm:text-base">Взрослые и дети от 7 лет</div>
+                <div class="text-xs text-stone-500">2 гостя включены в базовый тариф. С 3-го по 6-й: +1 000 ₽/сут.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="changeGuests('adults', -1)" class="w-9 h-9 rounded-xl bg-white border border-stone-300 font-bold text-lg flex items-center justify-center hover:border-forest cursor-pointer text-graphite">−</button>
+                <span id="adults-count" class="w-6 text-center font-bold text-base">2</span>
+                <button type="button" onclick="changeGuests('adults', 1)" class="w-9 h-9 rounded-xl bg-white border border-stone-300 font-bold text-lg flex items-center justify-center hover:border-forest cursor-pointer text-graphite">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-linen theme-surface section-alt">
+              <div>
+                <div class="font-semibold text-sm sm:text-base flex items-center gap-2">
+                  Дети до 7 лет
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 text-[11px] font-bold">Бесплатно (0 ₽)</span>
+                </div>
+                <div class="text-xs text-stone-500">Учитываются в общем лимите 6 человек, но не оплачиваются.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="changeGuests('children', -1)" class="w-9 h-9 rounded-xl bg-white border border-stone-300 font-bold text-lg flex items-center justify-center hover:border-forest cursor-pointer text-graphite">−</button>
+                <span id="children-count" class="w-6 text-center font-bold text-base">0</span>
+                <button type="button" onclick="changeGuests('children', 1)" class="w-9 h-9 rounded-xl bg-white border border-stone-300 font-bold text-lg flex items-center justify-center hover:border-forest cursor-pointer text-graphite">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Доп. услуги и промокод -->
+        <div class="p-6 rounded-3xl bg-white border border-stone-200/90 shadow-sm theme-surface card-themed">
+          <span class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-4">4. Дополнительные опции</span>
+
+          <div class="space-y-3.5">
+            <!-- Питомец -->
+            <div class="p-3.5 rounded-2xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="opt-pet" onchange="recalculateBooking()" class="mt-1 w-4 h-4 rounded accent-forest" />
+                <div>
+                  <span class="font-semibold text-sm block">🐾 Проживание с питомцем</span>
+                  <span class="text-xs text-stone-500">Единоразовая доплата за весь срок проживания</span>
+                </div>
+              </label>
+              <select id="opt-pet-size" onchange="recalculateBooking()" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white text-graphite">
+                <option value="2000">+2 000 ₽ (стандарт)</option>
+                <option value="3000">+3 000 ₽ (крупная порода)</option>
+              </select>
+            </div>
+
+            <!-- Дрова -->
+            <div class="p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-4">
+              <div>
+                <span class="font-semibold text-sm block">🪵 Дополнительная охапка дров для костровой чаши</span>
+                <span class="text-xs text-stone-500">Стартовый розжиг включен бесплатно. Доп. охапка: +500 ₽</span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" onclick="changeFirewood(-1)" class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 font-bold flex items-center justify-center hover:border-forest cursor-pointer text-graphite">−</button>
+                <span id="firewood-count" class="w-5 text-center font-bold text-sm">0</span>
+                <button type="button" onclick="changeFirewood(1)" class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 font-bold flex items-center justify-center hover:border-forest cursor-pointer text-graphite">+</button>
+              </div>
+            </div>
+
+            <!-- Промокод -->
+            <div class="p-3.5 rounded-2xl bg-linen border border-stone-200 flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="promo-input" placeholder="Промокод (например, HAPPY на День Рождения)"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-graphite text-xs sm:text-sm uppercase" />
+              <button type="button" onclick="applyPromoCode()"
+                class="px-5 py-2.5 rounded-xl bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Применить
+              </button>
+            </div>
+            <div id="promo-status" class="hidden text-xs font-semibold text-emerald-700 px-1"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА (5/12): ИТОГОВАЯ СМЕТА -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-forest/20 shadow-xl theme-surface card-themed">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-200">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-clay">Итоговая смета</span>
+              <h3 class="font-serif text-3xl font-bold" id="summary-house-title">Дом 134 (100 м²)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-800 text-xs font-bold" id="summary-nights-badge">
+              Выберите даты
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="p-3 rounded-2xl bg-linen theme-surface section-alt">
+              <span class="block text-[11px] uppercase text-stone-500 font-semibold">Заезд (с 15:00)</span>
+              <span class="font-bold text-sm" id="summary-checkin">Не выбрано</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-linen theme-surface section-alt">
+              <span class="block text-[11px] uppercase text-stone-500 font-semibold">Выезд (до 12:00)</span>
+              <span class="font-bold text-sm" id="summary-checkout">Не выбрано</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm pb-5 mb-5 border-b border-stone-200">
+            <div class="flex justify-between text-stone-600">
+              <span>Проживание (базовый тариф)</span>
+              <span id="cost-base" class="font-semibold text-graphite">0 ₽</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Дополнительные гости</span>
+              <span id="cost-guests" class="font-semibold text-graphite">0 ₽</span>
+            </div>
+            <div class="flex justify-between text-emerald-700 font-medium">
+              <span>Дети до 7 лет (бесплатно)</span>
+              <span id="cost-kids">0 чел. • 0 ₽</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Проживание с питомцем</span>
+              <span id="cost-pet" class="font-semibold text-graphite">0 ₽</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Доп. охапки дров для костра</span>
+              <span id="cost-firewood" class="font-semibold text-graphite">0 ₽</span>
+            </div>
+            <div id="row-discount" class="hidden flex justify-between text-clay font-semibold">
+              <span>Скидка по промокоду HAPPY (−10%)</span>
+              <span id="cost-discount">−0 ₽</span>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex items-baseline justify-between mb-2">
+              <span class="font-bold text-base">Итого за проживание:</span>
+              <span class="text-3xl font-extrabold text-forest" id="cost-total">0 ₽</span>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-xs">
+              <span>Возвратный страховой залог:</span>
+              <strong class="text-sm">5 000 ₽</strong>
+            </div>
+          </div>
+
+          <form onsubmit="submitMainBooking(event)" class="space-y-3">
+            <input type="text" id="book-name" required placeholder="Ваше имя"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-graphite text-sm focus:outline-none focus:border-forest" />
+            <input type="text" id="book-contact" required placeholder="Телефон или @username в Telegram"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-graphite text-sm focus:outline-none focus:border-forest" />
+
+            <button type="submit"
+              class="w-full py-4 px-6 rounded-2xl bg-clay hover:bg-clayHover text-white font-bold text-base shadow-lg shadow-clay/25 transition cursor-pointer">
+              Подготовить заявку
+            </button>
+          </form>
+
+          <!-- Блок успешной генерации заказа с прямыми кнопками в мессенджеры -->
+          <div id="booking-success-box" class="hidden mt-5 p-4 rounded-2xl bg-emerald-600/15 border border-emerald-600/30 text-sm">
+            <div class="font-bold text-emerald-800 mb-1">✅ Заявка сформирована!</div>
+            <p class="text-xs text-stone-700 mb-3" id="booking-success-text"></p>
+            <div class="flex flex-wrap gap-2">
+              <a id="btn-send-tg" href="#" target="_blank" rel="noopener noreferrer" onclick="copyBookingSummary()"
+                class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+                Отправить в Telegram ↗
+              </a>
+              <a id="btn-send-wa" href="#" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                Отправить в WhatsApp ↗
+              </a>
+              <a href="https://max.ru/u/f9LHodD0cOI5ocribCIvRxbKR2KbA7o6fkdmVOlJD724YgTOJysICSOqFz4" target="_blank" rel="noopener noreferrer" onclick="copyBookingSummary()"
+                class="px-4 py-2 rounded-xl bg-graphite hover:bg-forest text-white text-xs font-semibold transition">
+                Отправить в MAX ↗
+              </a>
+              <button type="button" onclick="copyBookingSummary()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forestLight cursor-pointer">
+                Скопировать текст
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-stone-300/80 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <strong class="font-serif text-xl font-bold text-forest">Домик у озера</strong>
+        <span class="mt-1 block text-stone-500">Московская область, Домодедово, село Лобаново, КП «Лобаново», 135</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#booking" class="text-clay font-semibold hover:underline">Календарь дат</a>
+        <a href="tel:+79645656488" class="text-stone-600 font-semibold hover:underline">+7 964 565-64-88</a>
+        <button type="button" onclick="openLeadPopup()" class="text-forest font-semibold hover:underline cursor-pointer">
+          Оставить заявку
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО (LIGHTBOX) ==================== -->
+  <div id="photo-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-graphite/85 backdrop-blur-sm p-4 sm:p-8"
+    role="dialog" aria-modal="true" aria-label="Просмотр фотографий дома" onclick="closeLightbox(event)">
+
+    <button type="button" onclick="closeLightbox(event, true)" aria-label="Закрыть просмотр"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 border border-white/30 text-white flex items-center justify-center hover:bg-white/20 transition cursor-pointer">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button type="button" onclick="lightboxNav(-1, event)" aria-label="Предыдущее фото"
+      class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/30 text-white flex items-center justify-center hover:bg-white/20 transition cursor-pointer">
+      <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <figure class="relative flex flex-col items-center gap-3 max-w-full" onclick="event.stopPropagation()">
+      <img id="lightbox-image" src="" alt="" class="max-h-[80vh] max-w-[92vw] object-contain rounded-xl shadow-2xl">
+      <figcaption id="lightbox-caption" class="text-[11px] sm:text-xs uppercase tracking-widest text-white/75 font-semibold text-center"></figcaption>
+    </figure>
+
+    <button type="button" onclick="lightboxNav(1, event)" aria-label="Следующее фото"
+      class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 border border-white/30 text-white flex items-center justify-center hover:bg-white/20 transition cursor-pointer">
+      <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+  <!-- ==================== ВСПЛЫВАЮЩЕЕ ОКНО ЗАЯВКИ (LEAD POPUP) ==================== -->
+  <dialog id="lead-popup-backdrop" aria-labelledby="lead-popup-title"
+    class="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-3xl border border-stone-200 bg-linen p-6 text-graphite shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:p-8">
+      <button type="button" onclick="closeLeadPopup()" aria-label="Закрыть" autofocus
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-stone-300 flex items-center justify-center text-stone-600 hover:text-graphite transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-6 pt-8 text-center sm:pt-4">
+        <h3 id="lead-popup-title" class="font-serif text-3xl font-bold leading-tight text-forest mb-2">
+          Оставить заявку
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Напишите, когда хотите приехать. Уточним свободные даты и ответим на вопросы.
+        </p>
+      </div>
+
+      <form id="popup-lead-form" onsubmit="submitPopupLead(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="popup-house" aria-label="Дом" class="min-w-0 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-medium">
+            <option value="Любой свободный дом">Любой свободный дом</option>
+            <option value="Дом 134 (100 м²)">Дом 134 (100 м²)</option>
+            <option value="Дом 135 (100 м²)">Дом 135 (100 м²)</option>
+          </select>
+          <input type="text" id="popup-dates" aria-label="Желаемые даты" placeholder="Желаемые даты"
+            class="min-w-0 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm" />
+        </div>
+
+        <input type="text" id="popup-name" autocomplete="name" required aria-label="Ваше имя" placeholder="Ваше имя"
+          class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm" />
+        <input type="text" id="popup-phone" required aria-label="Телефон или Telegram" placeholder="Телефон или Telegram (@ник)"
+          class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm" />
+
+        <div class="pt-2">
+          <button type="submit"
+            class="w-full py-3.5 px-4 rounded-xl bg-forest hover:bg-forestLight text-white font-semibold text-sm transition cursor-pointer shadow-sm">
+            Подготовить заявку
+          </button>
+        </div>
+      </form>
+
+      <div id="popup-messenger-options" class="hidden mt-4 rounded-xl bg-emerald-600/10 p-3 text-sm text-emerald-900">
+        <p role="status" class="mb-3 font-semibold">Заявка готова. Выберите, куда её отправить.</p>
+        <div class="flex flex-wrap gap-2">
+          <a id="popup-send-whatsapp" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-forest px-3 py-2 font-semibold text-white hover:bg-forestLight">WhatsApp</a>
+          <a id="popup-send-telegram" target="_blank" rel="noopener noreferrer" onclick="copyPopupLead()" class="rounded-lg border border-forest px-3 py-2 font-semibold text-forest hover:bg-forest/10">Telegram</a>
+          <a id="popup-send-max" target="_blank" rel="noopener noreferrer" onclick="copyPopupLead()" class="rounded-lg border border-forest px-3 py-2 font-semibold text-forest hover:bg-forest/10">MAX</a>
+        </div>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-xs font-semibold">Текст заявки</summary>
+          <textarea id="popup-lead-text" aria-label="Текст заявки" readonly rows="4" class="mt-2 w-full rounded-lg border border-stone-300 bg-white p-2 text-xs text-graphite"></textarea>
+        </details>
+        <p id="popup-copy-status" role="status" class="mt-2 text-xs"></p>
+      </div>
+  </dialog>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. ЛОГИКА КВИЗА (4 ШАГА + ИТОГ С ПОДБОРОМ ДОМА И МЕССЕНДЖЕРАМИ)
+    // Единые контакты для всех мессенджеров
+    const SITE_PHONE = '79645656488';
+    const SITE_TELEGRAM = 'Pavel_Angelutsa78';
+    const SITE_MAX = 'https://max.ru/u/f9LHodD0cOI5ocribCIvRxbKR2KbA7o6fkdmVOlJD724YgTOJysICSOqFz4';
+
+    let quizCurrentStep = 1;
+    const quizState = {
+      format: '',
+      guests: '',
+      pet: false,
+      atmosphere: '',
+      dates: ''
+    };
+
+    const quizStepMeta = {
+      1: {
+        title: 'Выбери свой формат отдыха',
+        sub: 'Выберите подходящий вариант за 1 минуту — система автоматически сохранит ваши пожелания и передаст их напрямую при бронировании дома.',
+        label: 'Шаг 1 из 4'
+      },
+      2: {
+        title: 'Сколько гостей приедет?',
+        sub: 'Подберем идеальную планировку дома с раздельными спальнями Askona для каждого гостя.',
+        label: 'Шаг 2 из 4'
+      },
+      3: {
+        title: 'Что сделает ваш отдых идеальным?',
+        sub: 'Выберите главный акцент атмосферы — мы подготовим дом и территорию к вашему приезду.',
+        label: 'Шаг 3 из 4'
+      },
+      4: {
+        title: 'Когда планируете поездку?',
+        sub: 'В будние дни действует сниженный тариф -20% и абсолютная тишина в роще.',
+        label: 'Шаг 4 из 4'
+      },
+      5: {
+        title: 'Ваш расчет и подарок готовы',
+        sub: 'Мы подобрали оптимальный дом и закрепили подарочные дрова и авторский чай.',
+        label: 'Готово'
+      }
+    };
+
+    function pickOption(stepNum, value, cardElement) {
+      const stepEl = document.getElementById(`step-${stepNum}`);
+      if (stepEl) {
+        stepEl.querySelectorAll('.quiz-card').forEach(c => c.classList.remove('selected'));
+      }
+      if (cardElement) cardElement.classList.add('selected');
+
+      if (stepNum === 1) {
+        quizState.format = value;
+        // Один клик по плитке сразу ведет на следующий шаг
+        quizGoForward();
+        return;
+      }
+
+      if (stepNum === 2) {
+        quizState.guests = value;
+        // Синхронизация с калькулятором бронирования
+        if (value.includes('вдвоём') || value.includes('1–2')) {
+          bookingState.adults = 2;
+          bookingState.children = 0;
+          setBookingHouse('house1');
+        } else if (value.includes('детьми')) {
+          bookingState.adults = 2;
+          bookingState.children = 2;
+          setBookingHouse('house2');
+        } else if (value.includes('Компания') || value.includes('5–6')) {
+          bookingState.adults = 4;
+          bookingState.children = 2;
+          setBookingHouse('house2');
+        }
+      } else if (stepNum === 3) {
+        quizState.atmosphere = value;
+      } else if (stepNum === 4) {
+        quizState.dates = value;
+        if (value.includes('Будние')) {
+          bookingState.promoApplied = true;
+          bookingState.promoPercent = 20;
+        } else if (value.includes('Праздничная') || value.includes('рождения')) {
+          bookingState.promoApplied = true;
+          bookingState.promoPercent = 10;
+          const promoInput = document.getElementById('promo-input');
+          if (promoInput) promoInput.value = 'HAPPY';
+        }
+      }
+
+      const fwdBtn = document.getElementById('quiz-btn-forward');
+      if (fwdBtn) fwdBtn.disabled = false;
+    }
+
+    function handleCustomInput() {
+      const input = document.getElementById('custom-format-input');
+      const val = input ? input.value.trim() : '';
+      if (val) {
+        quizState.format = val;
+        quizGoForward();
+        return;
+      }
+      if (quizState.format) {
+        quizGoForward();
+        return;
+      }
+      alert('Введите свой вариант отдыха или выберите одну из плиток выше.');
+    }
+
+    // Подсветка уже выбранных плиток при возврате на шаг
+    function syncQuizSelection() {
+      const values = {
+        1: quizState.format,
+        2: quizState.guests,
+        3: quizState.atmosphere,
+        4: quizState.dates
+      };
+      Object.keys(values).forEach(num => {
+        const stepEl = document.getElementById(`step-${num}`);
+        if (!stepEl) return;
+        stepEl.querySelectorAll('.quiz-card').forEach(card => {
+          const cardValue = card.getAttribute('data-quiz-value');
+          card.classList.toggle('selected', !!values[num] && cardValue === values[num]);
+        });
+      });
+    }
+
+    function renderQuizStep() {
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+      const activeContainer = document.getElementById(`step-${quizCurrentStep}`);
+      if (activeContainer) activeContainer.classList.remove('hidden');
+
+      const meta = quizStepMeta[quizCurrentStep];
+      if (meta) {
+        const h = document.getElementById('quiz-heading');
+        const s = document.getElementById('quiz-subheading');
+        const l = document.getElementById('quiz-step-label');
+        if (h) h.textContent = meta.title;
+        if (s) s.textContent = meta.sub;
+        if (l) l.textContent = meta.label;
+      }
+
+      syncQuizSelection();
+
+      const pBar = document.getElementById('quiz-progress-bar');
+      if (pBar) {
+        pBar.style.width = `${Math.min(quizCurrentStep * 25, 100)}%`;
+      }
+
+      // Подсказка «1 клик для выбора» не нужна на итоговом экране
+      const hint = document.getElementById('quiz-click-hint');
+      if (hint) hint.style.display = (quizCurrentStep === 5) ? 'none' : '';
+
+      const btnBack = document.getElementById('quiz-btn-back');
+      const btnForward = document.getElementById('quiz-btn-forward');
+      const navActions = document.getElementById('quiz-nav-actions');
+
+      // На шаге 1 кнопка «Продолжить» одна — внутри блока своего варианта
+      const showNav = quizCurrentStep >= 2 && quizCurrentStep <= 4;
+      if (navActions) navActions.classList.toggle('hidden', !showNav);
+      if (btnBack) btnBack.classList.toggle('hidden', quizCurrentStep === 1 || quizCurrentStep === 5);
+
+      if (quizCurrentStep === 5) {
+        if (pBar) pBar.style.width = '100%';
+
+        // Персонализированный дом
+        const titleEl = document.getElementById('quiz-final-house-title');
+        const descEl = document.getElementById('quiz-final-house-desc');
+
+        const prefersLakeOrBig = quizState.atmosphere.includes('озера') || quizState.guests.includes('Компания');
+        if (prefersLakeOrBig) {
+          if (titleEl) titleEl.textContent = 'Дом №2 (100 м²)';
+          if (descEl) descEl.textContent = 'Просторный коттедж 100 м² • 5 минут до озера Чёрное • Терраса 3 метра • 2 спальни и диван • Личная поляна';
+          setBookingHouse('house2');
+        } else {
+          if (titleEl) titleEl.textContent = 'Дом №1 (100 м²)';
+          if (descEl) descEl.textContent = 'Панорамный коттедж 100 м² • Окружение берёз и сосен • Терраса 3 метра • 2 спальни и диван • Костровая чаша';
+          setBookingHouse('house1');
+        }
+
+        const petCheck = document.getElementById('pet-checkbox');
+        if (petCheck && petCheck.checked) {
+          bookingState.pet = true;
+          const optPet = document.getElementById('opt-pet');
+          if (optPet) optPet.checked = true;
+        }
+
+        recalculateBooking();
+      } else if (showNav && btnForward) {
+        btnForward.textContent = (quizCurrentStep === 4) ? 'Показать расчет и подарок →' : 'Продолжить →';
+        let hasSelection = false;
+        if (quizCurrentStep === 2 && quizState.guests) hasSelection = true;
+        if (quizCurrentStep === 3 && quizState.atmosphere) hasSelection = true;
+        if (quizCurrentStep === 4 && quizState.dates) hasSelection = true;
+        btnForward.disabled = !hasSelection;
+      }
+    }
+
+    function quizGoForward() {
+      if (quizCurrentStep === 2) {
+        const petCheck = document.getElementById('pet-checkbox');
+        quizState.pet = petCheck ? petCheck.checked : false;
+      }
+      if (quizCurrentStep < 5) {
+        quizCurrentStep++;
+        renderQuizStep();
+      }
+    }
+
+    function quizGoBack() {
+      if (quizCurrentStep > 1) {
+        quizCurrentStep--;
+        renderQuizStep();
+      }
+    }
+
+    function quizReset() {
+      quizState.format = '';
+      quizState.guests = '';
+      quizState.pet = false;
+      quizState.atmosphere = '';
+      quizState.dates = '';
+      quizCurrentStep = 1;
+
+      const input = document.getElementById('custom-format-input');
+      if (input) input.value = '';
+      const petCheck = document.getElementById('pet-checkbox');
+      if (petCheck) petCheck.checked = false;
+      document.querySelectorAll('.quiz-card.selected').forEach(c => c.classList.remove('selected'));
+
+      renderQuizStep();
+
+      const section = document.getElementById('quiz');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Копирование текста в буфер обмена с запасным вариантом для старых браузеров
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        return;
+      }
+      fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+      document.body.removeChild(area);
+    }
+
+    // Аккуратное уведомление в стиле сайта вместо alert
+    let siteToastTimer = null;
+    function showSiteToast(message) {
+      let toast = document.getElementById('site-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'site-toast';
+        toast.className = 'site-toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(siteToastTimer);
+      siteToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4500);
+    }
+
+    function sendQuizToMessenger(messenger) {
+      // Дом 134 — тишина и покой, дом 135 — простор и близость к озеру
+      const preferLakeHouse = quizState.atmosphere.includes('озера') || quizState.guests.includes('Компания');
+      const houseNumber = preferLakeHouse ? '135' : '134';
+
+      const msg = `Здравствуйте! Хочу забронировать отдых в КП «Лобаново»:\n\n` +
+        `• Дом: ${houseNumber} (100 м²)\n` +
+        `• Формат: ${quizState.format || 'Тишина и покой'}\n` +
+        `• Гости: ${quizState.guests || '2 гостя'}${quizState.pet ? ' (с питомцем)' : ''}\n` +
+        `• Главный акцент: ${quizState.atmosphere || 'Уютный вечер у костровой чаши'}\n` +
+        `• Даты: ${quizState.dates || 'Будние дни (-20%)'}\n` +
+        `• Закрепленный подарок: охапка дров и согревающий травяной чай`;
+
+      const encoded = encodeURIComponent(msg);
+
+      if (messenger === 'WhatsApp') {
+        // Чат открывается сразу с готовым текстом заявки
+        window.open(`https://wa.me/${SITE_PHONE}?text=${encoded}`, '_blank');
+      } else if (messenger === 'Telegram') {
+        // Telegram не подставляет текст в личный чат: копируем и открываем диалог
+        copyTextToClipboard(msg);
+        window.open(`https://t.me/${SITE_TELEGRAM}`, '_blank');
+        showSiteToast('Текст заявки скопирован — вставьте его в чат Telegram');
+      } else if (messenger === 'MAX') {
+        copyTextToClipboard(msg);
+        window.open(SITE_MAX, '_blank');
+        showSiteToast('Текст заявки скопирован — вставьте его в чат MAX');
+      }
+
+      // Синхронизируем также форму заявки сайта
+      const popupDates = document.getElementById('popup-dates');
+      if (popupDates) {
+        popupDates.value = `${quizState.format} • ${quizState.guests} • ${quizState.dates}`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuizStep();
+    });
+
+    function applyQuizToBookingForm() {
+      const section = document.getElementById('booking');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openLeadPopupWithQuiz() {
+      openLeadPopup();
+      const popupDates = document.getElementById('popup-dates');
+      if (popupDates) {
+        popupDates.value = `${quizState.format || 'Отдых в роще'} • ${quizState.guests || '2 гостя'}`;
+      }
+    }
+    // 3. ГАЛЕРЕИ ДОМОВ И ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО
+    const houseGalleries = {
+      house1: {
+        title: 'Дом 134',
+        photos: [
+          'images/house1-front.jpg',
+          'images/house1/interior/1_1.jpg',
+          'images/house1/interior/1_2.jpg',
+          'images/house1/interior/2_1.jpg',
+          'images/house1/interior/2_2.jpg',
+          'images/house1/interior/3.jpg',
+          'images/house1/interior/4.jpg',
+          'images/house1/interior/5.jpg',
+          'images/house1/interior/6.jpg',
+          'images/house1/interior/7.jpg',
+          'images/house1/interior/8.jpg'
+        ]
+      },
+      house2: {
+        title: 'Дом 135',
+        photos: [
+          'images/house2-front.jpg',
+          'images/house2/interior/1_1.jpg',
+          'images/house2/interior/1_2.jpg',
+          'images/house2/interior/2_1.jpg',
+          'images/house2/interior/2_2.jpg',
+          'images/house2/interior/3.jpg',
+          'images/house2/interior/4.jpg',
+          'images/house2/interior/5.jpg',
+          'images/house2/interior/6.jpg',
+          'images/house2/interior/7.jpg',
+          'images/house2/interior/8.jpg',
+          'images/house2/interior/9.jpg',
+          'images/house2/interior/10.jpg'
+        ]
+      }
+    };
+
+    const galleryIndexes = { house1: 0, house2: 0 };
+    let lightboxHouse = null;
+    let lightboxIndex = 0;
+
+    function initHouseGalleries() {
+      Object.keys(houseGalleries).forEach(house => {
+        const root = document.querySelector(`[data-gallery="${house}"]`);
+        if (!root) return;
+
+        const slides = root.querySelector('[data-gallery-slides]');
+        const dots = root.querySelector('[data-gallery-dots]');
+        const photos = houseGalleries[house].photos;
+        const title = houseGalleries[house].title;
+
+        // Первый слайд уже есть в разметке, остальные создаем здесь
+        for (let i = 1; i < photos.length; i++) {
+          const img = document.createElement('img');
+          img.src = photos[i];
+          img.alt = `${title} — фото ${i + 1}`;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'gallery-slide';
+          slides.appendChild(img);
+        }
+
+        slides.querySelectorAll('img').forEach((img, i) => {
+          if (!img.getAttribute('alt')) img.alt = `${title} — фото ${i + 1}`;
+          img.addEventListener('click', (e) => openLightbox(house, i, e));
+        });
+
+        for (let i = 0; i < photos.length; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'gallery-dot';
+          dot.setAttribute('aria-label', `Фото ${i + 1}`);
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            galleryGoTo(house, i);
+          });
+          dots.appendChild(dot);
+        }
+
+        attachGallerySwipe(root, house);
+        galleryGoTo(house, 0);
+      });
+    }
+
+    function galleryGoTo(house, index) {
+      const data = houseGalleries[house];
+      const root = document.querySelector(`[data-gallery="${house}"]`);
+      if (!data || !root) return;
+
+      const total = data.photos.length;
+      const next = ((index % total) + total) % total;
+      galleryIndexes[house] = next;
+
+      root.querySelectorAll('.gallery-slide').forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === next);
+      });
+      root.querySelectorAll('.gallery-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === next);
+      });
+
+      const counter = root.querySelector('[data-gallery-counter]');
+      if (counter) counter.textContent = `${next + 1} / ${total}`;
+    }
+
+    function galleryStep(house, delta, event) {
+      if (event) event.stopPropagation();
+      galleryGoTo(house, galleryIndexes[house] + delta);
+    }
+
+    function attachGallerySwipe(root, house) {
+      let startX = null;
+      root.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      root.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) {
+          galleryGoTo(house, galleryIndexes[house] + (dx < 0 ? 1 : -1));
+        }
+        startX = null;
+      });
+    }
+
+    // Полноэкранный просмотр фотографий
+    function openLightbox(house, index, event) {
+      if (event) event.stopPropagation();
+      const data = houseGalleries[house];
+      if (!data) return;
+
+      lightboxHouse = house;
+      lightboxIndex = index;
+      galleryGoTo(house, index);
+      renderLightbox();
+
+      const box = document.getElementById('photo-lightbox');
+      if (!box) return;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      document.documentElement.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox(event, force) {
+      const box = document.getElementById('photo-lightbox');
+      if (!box) return;
+      // Клик по затемненному фону или крестику закрывает просмотр
+      if (event && !force && event.target !== event.currentTarget) return;
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+      document.documentElement.classList.remove('overflow-hidden');
+    }
+
+    function renderLightbox() {
+      const data = houseGalleries[lightboxHouse];
+      if (!data) return;
+      const img = document.getElementById('lightbox-image');
+      const caption = document.getElementById('lightbox-caption');
+      if (img) {
+        img.src = data.photos[lightboxIndex];
+        img.alt = `${data.title} — фото ${lightboxIndex + 1}`;
+      }
+      if (caption) {
+        caption.textContent = `${data.title} • фото ${lightboxIndex + 1} из ${data.photos.length}`;
+      }
+    }
+
+    function lightboxNav(delta, event) {
+      if (event) event.stopPropagation();
+      const data = houseGalleries[lightboxHouse];
+      if (!data) return;
+      const total = data.photos.length;
+      lightboxIndex = ((lightboxIndex + delta) % total + total) % total;
+      galleryGoTo(lightboxHouse, lightboxIndex);
+      renderLightbox();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const box = document.getElementById('photo-lightbox');
+      if (!box || box.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox(null, true);
+      if (e.key === 'ArrowRight') lightboxNav(1);
+      if (e.key === 'ArrowLeft') lightboxNav(-1);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initHouseGalleries();
+    });
+    // 3. ПОДСКАЗКИ НА 3D-ПЛАНЕ
+    function updatePlanTooltip(badge, text) {
+      document.getElementById('tooltip-badge').textContent = badge;
+      document.getElementById('tooltip-text').textContent = text;
+    }
+
+    // 4. ПЕРЕКЛЮЧАТЕЛЬ КАРТЫ МАРШРУТА
+    function switchMapMode(mode) {
+      const mapIllustrated = document.getElementById('map-view-illustrated');
+      const mapLake = document.getElementById('map-view-lake');
+      const btnIll = document.getElementById('btn-map-illustrated');
+      const btnLake = document.getElementById('btn-map-lake');
+
+      if (mode === 'illustrated') {
+        mapIllustrated.classList.remove('hidden');
+        mapLake.classList.add('hidden');
+        btnIll.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition cursor-pointer';
+        btnLake.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer';
+      } else {
+        mapIllustrated.classList.add('hidden');
+        mapLake.classList.remove('hidden');
+        btnLake.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition cursor-pointer';
+        btnIll.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer';
+      }
+    }
+
+    // 6. АККОРДЕОН FAQ
+    function toggleFaq(index) {
+      const body = document.getElementById('faq-body-' + index);
+      const icon = document.getElementById('faq-icon-' + index);
+      if (!body || !icon) return;
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.textContent = '✕';
+        icon.className = 'w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center text-sm shrink-0 transition';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+        icon.className = 'w-8 h-8 rounded-full bg-white border border-stone-300 text-graphite flex items-center justify-center text-sm shrink-0 transition';
+      }
+    }
+
+    // 7. КАЛЬКУЛЯТОР БРОНИРОВАНИЯ
+    const bookingState = {
+      house: 'house1',
+      checkin: null,
+      checkout: null,
+      adults: 2,
+      children: 0,
+      pet: false,
+      petPrice: 2000,
+      firewood: 0,
+      promoApplied: false,
+      promoPercent: 0,
+      monthOffset: 0
+    };
+
+    const bookingHouseNumbers = { house1: '134', house2: '135' };
+    const bookingAvailability = {
+      house1: { status: 'loading', busy: [] },
+      house2: { status: 'loading', busy: [] }
+    };
+    const bookingDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow' });
+    const bookingDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+    const bookingDateHint = 'Выберите дату заезда, затем дату выезда';
+    let refreshingAvailability = false;
+
+    function bookingDateError(checkin, checkout) {
+      if (!checkin || !bookingDatePattern.test(checkin) || checkin < bookingDateFormat.format(new Date())) {
+        return 'Выберите дату заезда начиная с сегодняшнего дня.';
+      }
+      if (checkout && (!bookingDatePattern.test(checkout) || checkout <= checkin)) {
+        return 'Дата выезда должна быть позже даты заезда.';
+      }
+      const busy = bookingAvailability[bookingState.house].busy;
+      if (busy.some(([start, end]) => checkout ? start < checkout && checkin < end : start <= checkin && checkin < end)) {
+        return 'На выбранные даты приходятся занятые ночи. Выберите другие даты.';
+      }
+      return '';
+    }
+
+    function updateCalendarStatus() {
+      const { status, busy } = bookingAvailability[bookingState.house];
+      const messages = {
+        loading: 'Проверяем календарь…',
+        ok: 'Занятые ночи отмечены по актуальному календарю.',
+        unavailable: busy.length
+          ? 'Показаны последние полученные данные. Уточните доступность на Авито.'
+          : 'Уточните доступность дат в объявлении на Авито.'
+      };
+      const element = document.getElementById('calendar-status');
+      if (element.textContent !== messages[status]) element.textContent = messages[status];
+    }
+
+    async function fetchBookingAvailability(houseKey) {
+      const previous = bookingAvailability[houseKey];
+      const house = bookingHouseNumbers[houseKey];
+      const githubFeedUrl = `https://bububu-sys.github.io/lobanovo-calendar/${house}.json?t=${Math.floor(Date.now() / 60_000)}`;
+      const endpoints = location.hostname.endsWith('.github.io')
+        ? [githubFeedUrl]
+        : [`/api/availability/${house}`, githubFeedUrl];
+
+      if (!/^https?:$/.test(location.protocol)) return { status: 'unavailable', busy: [] };
+
+      for (const endpoint of endpoints) {
+        try {
+          const response = await fetch(endpoint, { signal: AbortSignal.timeout(12_000) });
+          const data = response.ok ? await response.json() : null;
+          if (data?.status === 'ok' && Array.isArray(data.busy) && data.busy.every(range =>
+            Array.isArray(range) && range.length === 2 && range.every(date =>
+              typeof date === 'string' && bookingDatePattern.test(date)) && range[0] < range[1])) {
+            return { status: 'ok', busy: data.busy };
+          }
+        } catch {
+          // Try next endpoint or keep the last successful calendar during a temporary outage.
+        }
+      }
+      return { status: 'unavailable', busy: previous.busy };
+    }
+
+    async function refreshBookingAvailability() {
+      if (document.hidden || refreshingAvailability) return;
+      refreshingAvailability = true;
+      try {
+        const houses = Object.keys(bookingHouseNumbers);
+        const next = await Promise.all(houses.map(fetchBookingAvailability));
+        const previous = bookingAvailability[bookingState.house];
+        houses.forEach((house, index) => { bookingAvailability[house] = next[index]; });
+        updateCalendarStatus();
+
+        const current = bookingAvailability[bookingState.house];
+        const { checkin, checkout } = bookingState;
+        const error = checkin && bookingDateError(checkin, checkout);
+        if (error) {
+          const remainingCheckin = bookingDateError(checkin, null) ? null : checkin;
+          updateBookingDates(remainingCheckin, null, error);
+        } else if (JSON.stringify(current.busy) !== JSON.stringify(previous.busy)) {
+          renderCalendars();
+        }
+      } finally {
+        refreshingAvailability = false;
+      }
+    }
+
+    function setBookingHouse(houseKey) {
+      const house = bookingHouseNumbers[houseKey];
+      const changed = bookingState.house !== houseKey;
+      bookingState.house = houseKey;
+      const tab1 = document.getElementById('house-tab-1');
+      const tab2 = document.getElementById('house-tab-2');
+      const title = document.getElementById('summary-house-title');
+
+      if (houseKey === 'house1') {
+        tab1.className = 'p-4 rounded-2xl border-2 border-forest bg-forest/5 text-left transition cursor-pointer';
+        tab2.className = 'p-4 rounded-2xl border-2 border-stone-200 hover:border-forest/50 text-left transition cursor-pointer';
+        title.textContent = 'Дом 134 (100 м²)';
+      } else {
+        tab2.className = 'p-4 rounded-2xl border-2 border-forest bg-forest/5 text-left transition cursor-pointer';
+        tab1.className = 'p-4 rounded-2xl border-2 border-stone-200 hover:border-forest/50 text-left transition cursor-pointer';
+        title.textContent = 'Дом 135 (100 м²)';
+      }
+      const avito = document.getElementById('booking-avito');
+      avito.href = document.getElementById(`review-house-${house}`).href;
+      avito.textContent = `Дом ${house} на Авито`;
+      avito.dataset.house = house;
+      updateCalendarStatus();
+
+      const { checkin, checkout } = bookingState;
+      const error = checkin && bookingDateError(checkin, checkout);
+      if (error) {
+        const remainingCheckin = bookingDateError(checkin, null) ? null : checkin;
+        updateBookingDates(remainingCheckin, null, error);
+      } else if (changed) {
+        renderCalendars();
+        recalculateBooking();
+      }
+    }
+
+    function selectHouseAndScroll(houseKey) {
+      setBookingHouse(houseKey);
+      const section = document.getElementById('booking');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function changeGuests(type, delta) {
+      const total = bookingState.adults + bookingState.children;
+      if (delta > 0 && total >= 6) {
+        alert('Максимальная вместимость дома — 6 человек.');
+        return;
+      }
+      if (type === 'adults') {
+        const next = bookingState.adults + delta;
+        if (next < 1) return;
+        bookingState.adults = next;
+        document.getElementById('adults-count').textContent = next;
+      } else {
+        const next = bookingState.children + delta;
+        if (next < 0) return;
+        bookingState.children = next;
+        document.getElementById('children-count').textContent = next;
+      }
+      document.getElementById('guests-total-badge').textContent = `Всего: ${bookingState.adults + bookingState.children} чел. из 6`;
+      recalculateBooking();
+    }
+
+    function changeFirewood(delta) {
+      const next = bookingState.firewood + delta;
+      if (next < 0) return;
+      bookingState.firewood = next;
+      document.getElementById('firewood-count').textContent = next;
+      recalculateBooking();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-input');
+      const status = document.getElementById('promo-status');
+      if (!input || !status) return;
+      const code = input.value.trim().toUpperCase();
+      if (code === 'HAPPY') {
+        bookingState.promoApplied = true;
+        bookingState.promoPercent = 10;
+        status.textContent = '✓ Промокод HAPPY активирован (−10% скидка на день рождения)';
+        status.className = 'text-xs font-semibold text-emerald-700 px-1';
+        status.classList.remove('hidden');
+      } else if (code === '') {
+        bookingState.promoApplied = false;
+        bookingState.promoPercent = 0;
+        status.classList.add('hidden');
+      } else {
+        status.textContent = 'Промокод не найден';
+        status.className = 'text-xs font-semibold text-rose-600 px-1';
+        status.classList.remove('hidden');
+      }
+      recalculateBooking();
+    }
+
+    function applyPromoAndScroll(code) {
+      const input = document.getElementById('promo-input');
+      if (input) input.value = code;
+      applyPromoCode();
+      const section = document.getElementById('booking');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyQuickSearch() {
+      const cin = document.getElementById('quick-checkin').value;
+      const cout = document.getElementById('quick-checkout').value;
+      const section = document.getElementById('booking');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+      if (!cin && !cout) return;
+
+      const error = bookingDateError(cin, cout);
+      if (error) {
+        document.getElementById('calendar-hint').textContent = error;
+        return;
+      }
+      const [year, month] = cin.split('-').map(Number);
+      const [currentYear, currentMonth] = bookingDateFormat.format(new Date()).split('-').map(Number);
+      bookingState.monthOffset = (year - currentYear) * 12 + month - currentMonth;
+      updateBookingDates(cin, cout || null);
+    }
+
+    function shiftCalendarMonth(delta) {
+      bookingState.monthOffset = Math.max(0, bookingState.monthOffset + delta);
+      renderCalendars();
+    }
+
+    function resetDates() {
+      updateBookingDates(null, null);
+    }
+
+    function updateBookingDates(checkin, checkout, message) {
+      bookingState.checkin = checkin;
+      bookingState.checkout = checkout;
+      document.getElementById('calendar-hint').textContent = message || (checkout
+        ? 'Даты заезда и выезда выбраны.'
+        : checkin ? 'Выберите дату выезда.' : bookingDateHint);
+      renderCalendars();
+      recalculateBooking();
+    }
+
+    // Рендер 2 месяцев календаря
+    function renderCalendars() {
+      const container = document.getElementById('calendar-grids');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const today = bookingDateFormat.format(new Date());
+      const [currentYear, currentMonth] = today.split('-').map(Number);
+      const { checkin, checkout } = bookingState;
+      const busy = bookingAvailability[bookingState.house].busy;
+      for (let i = 0; i < 2; i++) {
+        const d = new Date(currentYear, currentMonth - 1 + bookingState.monthOffset + i, 1);
+        const year = d.getFullYear();
+        const month = d.getMonth();
+        const monthName = d.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+
+        const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7; // Понедельник = 0
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let daysHtml = '';
+        for (let empty = 0; empty < firstDayIndex; empty++) {
+          daysHtml += '<div></div>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const currentDayOfWeek = new Date(year, month, day).getDay();
+          const isWeekend = (currentDayOfWeek === 5 || currentDayOfWeek === 6); // Пт, Сб
+
+          const isSelected = dateStr === checkin || (checkout && dateStr >= checkin && dateStr <= checkout);
+          const isPast = dateStr < today;
+          const isBusy = busy.some(([start, end]) => dateStr >= start && dateStr < end);
+          const mayCheckOut = isBusy && checkin && !checkout && dateStr > checkin && !bookingDateError(checkin, dateStr);
+          const disabled = isPast || (isBusy && !mayCheckOut);
+          const dayLabel = isPast ? 'Прошло' : isBusy ? (mayCheckOut ? 'Выезд' : 'Занято') : isWeekend ? '11k' : '7k';
+
+          let btnBg = isWeekend ? 'bg-amber-50 hover:bg-amber-100 text-stone-800' : 'bg-emerald-50 hover:bg-emerald-100 text-stone-800';
+          if (isSelected) {
+            btnBg = 'bg-forest text-white font-bold shadow-md';
+          } else if (isPast) {
+            btnBg = 'bg-stone-50 text-stone-500';
+          } else if (isBusy) {
+            btnBg = 'bg-rose-100 text-rose-800';
+          }
+
+          daysHtml += `
+            <button type="button" onclick="onDateClick('${dateStr}')" ${disabled ? 'disabled' : ''}
+              aria-label="${dateStr}, ${isSelected ? 'выбрано' : dayLabel}"
+              class="min-w-0 px-0 py-2 rounded-xl text-center text-xs transition cursor-pointer disabled:cursor-default border border-stone-200/60 ${btnBg}">
+              <span class="block font-semibold">${day}</span>
+              <span class="block text-[9px] opacity-75">${isSelected && dateStr === checkout ? 'Выезд' : dayLabel}</span>
+            </button>
+          `;
+        }
+
+        container.innerHTML += `
+          <div>
+            <h4 class="font-serif text-lg font-bold capitalize text-forest mb-3">${monthName}</h4>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-stone-400 mb-1.5">
+              <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">${daysHtml}</div>
+          </div>
+        `;
+      }
+    }
+
+    function onDateClick(dateStr) {
+      const selectingCheckout = bookingState.checkin && !bookingState.checkout && dateStr > bookingState.checkin;
+      const checkin = selectingCheckout ? bookingState.checkin : dateStr;
+      const checkout = selectingCheckout ? dateStr : null;
+      const error = bookingDateError(checkin, checkout);
+      if (error) {
+        document.getElementById('calendar-hint').textContent = error;
+        return;
+      }
+      updateBookingDates(checkin, checkout);
+    }
+
+    function recalculateBooking() {
+      document.getElementById('booking-success-box').classList.add('hidden');
+      const summaryCheckin = document.getElementById('summary-checkin');
+      const summaryCheckout = document.getElementById('summary-checkout');
+      const nightsBadge = document.getElementById('summary-nights-badge');
+
+      if (!bookingState.checkin) {
+        summaryCheckin.textContent = 'Не выбрано';
+        summaryCheckout.textContent = 'Не выбрано';
+        nightsBadge.textContent = 'Выберите даты';
+        resetCostBreakdown();
+        return;
+      }
+
+      summaryCheckin.textContent = bookingState.checkin;
+      if (!bookingState.checkout) {
+        summaryCheckout.textContent = 'Выберите выезд';
+        nightsBadge.textContent = '1 день';
+        resetCostBreakdown();
+        return;
+      }
+
+      summaryCheckout.textContent = bookingState.checkout;
+
+      // Расчет количества ночей и дней
+      const d1 = new Date(bookingState.checkin);
+      const d2 = new Date(bookingState.checkout);
+      const nights = (d2 - d1) / (1000 * 60 * 60 * 24);
+      nightsBadge.textContent = `${nights} ${nights === 1 ? 'ночь' : (nights < 5 ? 'ночи' : 'ночей')}`;
+
+      // Считаем стоимость по дням недели
+      let baseCost = 0;
+      let cur = new Date(d1);
+      for (let i = 0; i < nights; i++) {
+        const dayOfWeek = cur.getUTCDay();
+        baseCost += (dayOfWeek === 5 || dayOfWeek === 6) ? 11000 : 7000;
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
+
+      // Доп. взрослые (свыше 2 человек)
+      const extraAdults = Math.max(0, bookingState.adults - 2);
+      const extraGuestsCost = extraAdults * 1000 * nights;
+
+      // Питомец
+      const petCheck = document.getElementById('opt-pet');
+      const petSize = document.getElementById('opt-pet-size');
+      let petCost = 0;
+      if (petCheck && petCheck.checked) {
+        petCost = petSize ? parseInt(petSize.value) : 2000;
+      }
+
+      // Дрова
+      const firewoodCost = bookingState.firewood * 500;
+
+      // Промежуточный итог
+      let subtotal = baseCost + extraGuestsCost + petCost + firewoodCost;
+
+      // Скидка по промокоду
+      let discountAmount = 0;
+      const rowDiscount = document.getElementById('row-discount');
+      if (bookingState.promoApplied) {
+        discountAmount = Math.round(subtotal * (bookingState.promoPercent / 100));
+        if (rowDiscount) {
+          rowDiscount.classList.remove('hidden');
+          document.getElementById('cost-discount').textContent = `−${discountAmount.toLocaleString('ru-RU')} ₽`;
+        }
+      } else {
+        if (rowDiscount) rowDiscount.classList.add('hidden');
+      }
+
+      const total = subtotal - discountAmount;
+
+      document.getElementById('cost-base').textContent = `${baseCost.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('cost-guests').textContent = `${extraGuestsCost.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('cost-kids').textContent = `${bookingState.children} чел. • 0 ₽`;
+      document.getElementById('cost-pet').textContent = `${petCost.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('cost-firewood').textContent = `${firewoodCost.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('cost-total').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function resetCostBreakdown() {
+      document.getElementById('row-discount').classList.add('hidden');
+      document.getElementById('cost-base').textContent = '0 ₽';
+      document.getElementById('cost-guests').textContent = '0 ₽';
+      document.getElementById('cost-pet').textContent = '0 ₽';
+      document.getElementById('cost-firewood').textContent = '0 ₽';
+      document.getElementById('cost-total').textContent = '0 ₽';
+    }
+
+    function submitMainBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('book-name').value.trim();
+      const contact = document.getElementById('book-contact').value.trim();
+
+      if (!bookingState.checkin || !bookingState.checkout) {
+        alert('Пожалуйста, выберите даты заезда и выезда в календаре.');
+        return;
+      }
+      const error = bookingDateError(bookingState.checkin, bookingState.checkout);
+      if (error) {
+        alert(error);
+        return;
+      }
+
+      const houseName = bookingState.house === 'house1' ? 'Дом 134 (100 м²)' : 'Дом 135 (100 м²)';
+      const totalCost = document.getElementById('cost-total').textContent;
+
+      let msg = `Здравствуйте! Хочу забронировать ${houseName} в КП «Лобаново»:\n` +
+                `• Даты: ${bookingState.checkin} — ${bookingState.checkout}\n` +
+                `• Гости: ${bookingState.adults} взр. + ${bookingState.children} детей (<7 лет)\n` +
+                `• Повод / цель: ${quizState.atmosphere || 'не указан'}\n` +
+                (bookingState.pet ? `• С питомцем: Да\n` : '') +
+                (bookingState.firewood > 0 ? `• Доп. дрова: ${bookingState.firewood} охапок\n` : '') +
+                (bookingState.promoApplied ? `• Промокод: HAPPY (−10%)\n` : '') +
+                `• Итоговая сумма: ${totalCost} (+5 000 ₽ возвратный залог)\n` +
+                `• Контакт: ${name}, ${contact}`;
+
+      lastBookingMessage = msg;
+      const encoded = encodeURIComponent(msg);
+      const tgLink = document.getElementById('btn-send-tg');
+      const waLink = document.getElementById('btn-send-wa');
+      if (tgLink) tgLink.href = `https://t.me/${SITE_TELEGRAM}`;
+      if (waLink) waLink.href = `https://wa.me/${SITE_PHONE}?text=${encoded}`;
+
+      const successBox = document.getElementById('booking-success-box');
+      const successText = document.getElementById('booking-success-text');
+      successText.textContent = `Ваш расчёт: ${totalCost} на даты ${bookingState.checkin} — ${bookingState.checkout}. Отправьте заявку в удобном мессенджере.`;
+      successBox.classList.remove('hidden');
+    }
+
+    let lastBookingMessage = '';
+
+    function copyBookingSummary() {
+      const successText = document.getElementById('booking-success-text').textContent;
+      const text = lastBookingMessage || successText;
+      copyTextToClipboard(text);
+      showSiteToast('Текст заявки скопирован — вставьте его в чат');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshBookingAvailability();
+      setInterval(refreshBookingAvailability, 120_000);
+      document.addEventListener('visibilitychange', refreshBookingAvailability);
+    });
+
+    // 8. МОДАЛЬНОЕ ОКНО ЗАЯВКИ
+    const leadPopup = document.getElementById('lead-popup-backdrop');
+    const leadPopupHeading = document.querySelector('#houses h2');
+    const leadPopupSessionKey = 'domik-u-ozera-lead-shown';
+    let leadPopupShown = false;
+    let leadPopupScrollTimer;
+
+    try {
+      leadPopupShown = sessionStorage.getItem(leadPopupSessionKey) === 'yes';
+    } catch {
+      // A single page visit still works when storage is unavailable.
+    }
+
+    function openLeadPopup(automatic = false) {
+      if (leadPopup.open) return;
+
+      document.getElementById('lead-popup-title').textContent = automatic
+        ? 'Хотите оставить заявку?'
+        : 'Оставить заявку';
+      leadPopup.showModal();
+      leadPopupShown = true;
+      clearTimeout(leadPopupScrollTimer);
+      window.removeEventListener('scroll', queueLeadPopup);
+      try {
+        sessionStorage.setItem(leadPopupSessionKey, 'yes');
+      } catch {
+        // The in-memory flag covers this visit.
+      }
+    }
+
+    function closeLeadPopup() {
+      leadPopup.close();
+    }
+
+    function queueLeadPopup() {
+      clearTimeout(leadPopupScrollTimer);
+      leadPopupScrollTimer = setTimeout(() => {
+        if (leadPopupShown || document.hidden || window.scrollY === 0) return;
+        if (location.hash && location.hash !== '#top') return;
+        if (document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) return;
+        if (document.querySelector('#photo-lightbox:not(.hidden)')) return;
+
+        const heading = leadPopupHeading.getBoundingClientRect();
+        if (heading.top <= window.innerHeight / 2 && heading.bottom > 0) {
+          openLeadPopup(true);
+        }
+      }, 250);
+    }
+
+    if (leadPopupHeading && !leadPopupShown) {
+      window.addEventListener('scroll', queueLeadPopup, { passive: true });
+    }
+
+    leadPopup.addEventListener('click', event => {
+      if (event.target === leadPopup) closeLeadPopup();
+    });
+
+    function submitPopupLead(e) {
+      e.preventDefault();
+      const house = document.getElementById('popup-house').value;
+      const dates = document.getElementById('popup-dates').value.trim();
+      const name = document.getElementById('popup-name');
+      const contact = document.getElementById('popup-phone');
+      const incomplete = [name, contact].find(field => !field.value.trim());
+      if (incomplete) {
+        incomplete.setCustomValidity('Заполните это поле.');
+        incomplete.reportValidity();
+        return;
+      }
+
+      const text = [
+        'Здравствуйте! Хочу оставить заявку на отдых в «Домике у озера».',
+        `Дом: ${house}`,
+        `Даты: ${dates || 'уточню позже'}`,
+        `Имя: ${name.value.trim()}`,
+        `Контакт: ${contact.value.trim()}`
+      ].join('\n');
+
+      document.getElementById('popup-lead-text').value = text;
+      document.getElementById('popup-send-whatsapp').href = `https://wa.me/${SITE_PHONE}?text=${encodeURIComponent(text)}`;
+      document.getElementById('popup-send-telegram').href = `https://t.me/${SITE_TELEGRAM}`;
+      document.getElementById('popup-send-max').href = SITE_MAX;
+      document.getElementById('popup-messenger-options').classList.remove('hidden');
+    }
+
+    function copyPopupLead() {
+      copyTextToClipboard(document.getElementById('popup-lead-text').value);
+      document.getElementById('popup-copy-status').textContent = 'Вставьте текст заявки в чат и нажмите «Отправить».';
+    }
+
+    document.getElementById('popup-lead-form').addEventListener('input', event => {
+      event.target.setCustomValidity('');
+      document.getElementById('popup-messenger-options').classList.add('hidden');
+      document.getElementById('popup-copy-status').textContent = '';
+    });
+
+    // 9. АНИМАЦИЯ МАШИНОК ПО СКОРОСТНОЙ ТРАССЕ М-4 «ДОН» (ГРАВЮРА)
+    const indexCars = [
+      { id: 'idx-car-1', progress: 0.15, baseSpeed: 0.00030 },
+      { id: 'idx-car-2', progress: 0.52, baseSpeed: 0.00036 },
+      { id: 'idx-car-3', progress: 0.82, baseSpeed: 0.00028 }
+    ];
+    let indexTrackElement = null;
+    let indexTrackLength = 0;
+    let indexLastFrame = performance.now();
+
+    function initIndexCarEngine() {
+      indexTrackElement = document.getElementById('index-highway-track');
+      if (!indexTrackElement) return;
+      indexTrackLength = indexTrackElement.getTotalLength();
+      requestAnimationFrame(indexCarLoop);
+    }
+
+    function indexCarLoop(timestamp) {
+      const dt = Math.min(timestamp - indexLastFrame, 100);
+      indexLastFrame = timestamp;
+
+      if (indexTrackElement && indexTrackLength > 0) {
+        indexCars.forEach(car => {
+          car.progress += car.baseSpeed * (dt / 16.66);
+          if (car.progress >= 1.0) car.progress = 0.0;
+
+          const dist = car.progress * indexTrackLength;
+          const pt = indexTrackElement.getPointAtLength(dist);
+          const nextDist = Math.min(dist + 2.5, indexTrackLength);
+          const nextPt = indexTrackElement.getPointAtLength(nextDist);
+
+          const dx = nextPt.x - pt.x;
+          const dy = nextPt.y - pt.y;
+          const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          const scale = 0.60 + (car.progress * 0.52); // Перспективное 3D-масштабирование
+
+          let opacity = 1.0;
+          if (car.progress < 0.06) {
+            opacity = car.progress / 0.06;
+          } else if (car.progress > 0.94) {
+            opacity = Math.max(0, (1.0 - car.progress) / 0.06);
+          }
+
+          const el = document.getElementById(car.id);
+          if (el) {
+            el.setAttribute('transform', `translate(${pt.x}, ${pt.y}) rotate(${angle}) scale(${scale})`);
+            el.style.opacity = opacity;
+          }
+        });
+      }
+      requestAnimationFrame(indexCarLoop);
+    }
+
+    // Инициализация при загрузке
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCalendars();
+      recalculateBooking();
+      initIndexCarEngine();
+    });
+  </script>
+</body>
+</html>
